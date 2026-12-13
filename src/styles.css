@@ -648,3 +648,87 @@ a:hover { text-decoration: underline; }
 .lang-option:hover { background: var(--surface-hover, #eef0f3); }
 .lang-option.is-active { background: var(--surface-hover, #eef0f3); font-weight: 600; }
 .lang-check { margin-left: auto; font-size: 12px; }
+
+/* Diferenciação: restaurar identidade declarada — couro/ferrugem, capa de autos, lacre */
+:root {
+  --bg: #ede9e4;
+  --surface: #faf8f5;
+  --surface-2: #f1ece4;
+  --surface-hover: #e9e1d4;
+  --ink: #1d1712;
+  --ink-2: #6b5d4f;
+  --line: #ddd2c2;
+  --line-strong: #c4b299;
+  --accent: #a63d14;
+  --accent-hover: #8c2f0e;
+  --primary: #a63d14;
+  --primary-hover: #8c2f0e;
+  --ok: #4a5d23;
+  --warn: #7a4a12;
+  --danger: #7e1b2e;
+  --couro: #5c2410;
+  --couro-deep: #3e170a;
+  --papel: #f5efe3;
+  font-family: "Source Sans 3 Variable", "Source Sans 3", system-ui, sans-serif;
+}
+.brand-mark { background: var(--couro); color: #f5efe3; border: 1.5px solid #c98a5a; border-radius: 50%; }
+.btn-primary { background: var(--accent); color: #fff8ef; font-weight: 700; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+/* Landing: estante de autos em couro, capa de papel monumental */
+.landing {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 86px, rgba(0,0,0,.28) 86px 90px, rgba(245,239,227,.07) 90px 94px),
+    linear-gradient(180deg, var(--couro-deep), var(--couro) 420px, #6b2d14);
+  color: var(--papel);
+}
+.landing-top { border-bottom: 1px solid rgba(245,239,227,.3); }
+.landing .brand { font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+.landing .btn-ghost-light { background: transparent; border-color: rgba(245,239,227,.5); color: var(--papel); }
+.landing-kicker { color: #e0a56f; letter-spacing: .14em; font-weight: 800; }
+.landing-intro h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; letter-spacing: -.025em; font-weight: 800; max-width: 780px; }
+.landing-text { color: rgba(245,239,227,.86); font-size: 17px; }
+.landing .btn-large { min-height: 52px; padding: 13px 26px; font-size: 16px; border-radius: 8px; background: #e8e0cd; color: var(--couro-deep); }
+.landing .btn-large:hover { background: #fff6e3; }
+.how-title { color: #e0a56f; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; }
+.how-list li { border-top: 2px solid rgba(245,239,227,.35); }
+.how-number { color: #e0a56f; font-size: 20px; font-weight: 800; }
+.how-list h3 { font-size: 16px; }
+.how-list p { color: rgba(245,239,227,.82); font-size: 14px; }
+.example-label { color: #e0a56f; letter-spacing: .14em; font-weight: 800; }
+.landing-cover .cover {
+  background: var(--papel); border: 2px solid #c98a5a; border-radius: 8px;
+  box-shadow: 14px 14px 0 rgba(0,0,0,.3);
+}
+.cover::before { border-left: 2px dashed var(--accent); left: 12px; }
+.cover-seal {
+  width: 54px; height: 54px; border: 2.5px solid #8c2f0e; color: #8c2f0e;
+  background: radial-gradient(circle, rgba(166,61,20,.16), rgba(166,61,20,.05));
+  animation: lacre-assenta 700ms ease both;
+}
+@keyframes lacre-assenta { from { transform: rotate(14deg) scale(1.35); opacity: 0; } to { transform: rotate(-6deg) scale(1); opacity: 1; } }
+.cover-number { font-size: clamp(18px, 2.6vw, 26px); font-weight: 800; }
+.landing-plans h2 { color: #e0a56f; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; }
+.landing .plan-strip-item { background: rgba(245,239,227,.08); border: 1px solid rgba(245,239,227,.35); color: var(--papel); border-radius: 8px; }
+.landing .plan-price small, .landing .plan-limit { color: rgba(245,239,227,.75); }
+.landing-footer { color: rgba(245,239,227,.75); }
+.auth-page { background: var(--couro-deep); }
+.auth-page .landing-top { background: transparent; color: var(--papel); border-bottom-color: rgba(245,239,227,.3); }
+.auth-card { background: var(--papel); border: 2px solid #c98a5a; box-shadow: 10px 10px 0 rgba(0,0,0,.3); }
+
+/* App logado: estante couro, papel quente */
+.shelf-rail {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 120px, rgba(245,239,227,.06) 120px 124px),
+    linear-gradient(180deg, var(--couro-deep), var(--couro));
+  color: var(--papel); border-right: 3px solid #c98a5a;
+}
+.shelf-rail .rail-brand-text span, .shelf-rail .rail-icon { color: rgba(245,239,227,.72); }
+.shelf-rail .rail-link { color: rgba(245,239,227,.86); border-left-width: 3px; }
+.shelf-rail .rail-link:hover { background: rgba(245,239,227,.1); }
+.shelf-rail .rail-link.is-active { background: rgba(245,239,227,.14); color: #fff; border-left-color: #e0a56f; }
+.shelf-rail .rail-link.is-active .rail-icon { color: #e0a56f; }
+.shelf-rail .rail-foot { border-top-color: rgba(245,239,227,.3); }
+.shelf-rail .btn-ghost { background: transparent; border-color: rgba(245,239,227,.45); color: var(--papel); }
+.bottom-bar { background: var(--couro-deep) !important; color: var(--papel); }
+@media (prefers-reduced-motion: reduce) { .cover-seal { animation: none; } }

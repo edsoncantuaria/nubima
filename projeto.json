@@ -1,0 +1,24 @@
+{
+  "nome": "Dozra",
+  "slug": "dozra",
+  "descricao": "Consulta processual no DataJud/CNJ pelo número único, com capa dos autos guardada na estante, folha de andamento e alerta de movimentação nova.",
+  "paleta": [
+    "#5C2410 campo couro/ferrugem (landing e estante do app)",
+    "#3E170A campo couro profundo",
+    "#F5EFE3 papel da capa",
+    "#EDE9E4 app fundo neutro quente",
+    "#FAF8F5 superfície",
+    "#1D1712 tinta",
+    "#A63D14 ferrugem ação",
+    "#8C2F0E lacre",
+    "#4A5D23 ok oliva",
+    "#7A4A12 aviso ocre escuro",
+    "#7E1B2E erro lacre vinho"
+  ],
+  "fontes": ["Source Sans 3 Variable"],
+  "forma": "capa de autos com lombada costurada e lacre circular, folha de andamento com carimbo de data, raio 6-8 sem pílula decorativa",
+  "navegacao": "na landing, tirar o volume da estante de couro e folhear capa, andamento e alerta; no app, estante de autos à esquerda que vira barra inferior no celular",
+  "anti_padrao": ["hero em 2 colunas", "grade de cards iguais", "sidebar padrão neutra", "pastel dominante", "Inter como fonte principal", "trio clonado"],
+  "campo": "couro/ferrugem profundo #5C2410 dominante na landing e na estante, capa em papel #F5EFE3 e app neutro quente #EDE9E4 com ferrugem contida",
+  "layout": "Forma: capa de autos com lombada costurada e lacre circular sobre estante de couro; Navegação: folhear capa/andamento/alerta na landing, estante à esquerda/barra inferior no app; Anti-padrão: hero 2 colunas, cards iguais, sidebar neutra, pastel, Inter; Campo: couro #5C2410 com papel #F5EFE3 e ferrugem #A63D14; consulta processual DataJud/CNJ em React + Hono; animação-assinatura: o lacre assenta girando na capa, reduced-motion troca direto"
+}
