@@ -434,3 +434,32 @@ a:hover { text-decoration: underline; }
   }
   .cover { border: none; }
 }
+
+/* seletor de idioma com bandeiras */
+.lang-picker { position: relative; display: inline-flex; }
+.lang-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px;
+  padding: 5px 8px; border: 1px solid var(--line-strong, #c9d1d9); border-radius: 6px;
+  background: var(--surface, #ffffff); cursor: pointer; font-size: 12px; font-weight: 600;
+}
+.lang-btn:hover { background: var(--surface-2, #f7f8fa); }
+.lang-flag {
+  width: 20px; height: 15px; object-fit: cover; display: block; flex: none;
+  border-radius: 3px; border: 1px solid rgba(26, 29, 33, 0.22);
+}
+.lang-code { letter-spacing: 0.04em; }
+.lang-list {
+  position: absolute; top: calc(100% + 4px); right: 0; z-index: 60; min-width: 128px;
+  margin: 0; padding: 4px; list-style: none; background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e3e6ea); border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(26, 29, 33, 0.12);
+}
+.lang-picker-start .lang-list { left: 0; right: auto; }
+.lang-option {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px;
+  padding: 5px 8px; text-align: left; background: none; border: none;
+  border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 500;
+}
+.lang-option:hover { background: var(--surface-hover, #eef0f3); }
+.lang-option.is-active { background: var(--surface-hover, #eef0f3); font-weight: 600; }
+.lang-check { margin-left: auto; font-size: 12px; }

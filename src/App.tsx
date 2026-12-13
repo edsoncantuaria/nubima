@@ -6,7 +6,8 @@ import {
 import {
   errorKey, LANGS, localeOf, translate, type Key, type Lang, type Translate,
 } from "./i18n";
-import { Field, InfoTip, Picker, BrandMark, Toasts, type Toast } from "./components";
+import { Field, InfoTip, BrandMark, Toasts, type Toast } from "./components";
+import { LanguagePicker } from "./LanguagePicker";
 import { CoverSheet } from "./Cover";
 import { DetailPanel, ShelfPanel } from "./Shelf";
 import { Landing } from "./Landing";
@@ -150,8 +151,8 @@ export function App() {
           ))}
         </nav>
         <div className="rail-foot">
-          <Picker compact label={t("language")} value={lang}
-            options={LANGS.map((l) => ({ value: l.id, label: l.label }))}
+          <LanguagePicker align="start" label={t("language")} value={lang}
+            options={LANGS.map((l) => ({ value: l.id, code: l.id.toUpperCase(), name: l.label }))}
             onChange={(v) => setLang(v as Lang)} />
           <p className="rail-user">{user.name}<span>{user.email}</span></p>
           <button type="button" className="btn btn-ghost" onClick={logout}>
