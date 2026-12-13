@@ -15,8 +15,8 @@ export function formatDateTime(value: string, locale: string): string {
     day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
   }).format(date);
 }
-export function CoverSheet({ snapshot, t, locale, newCount = 0 }: {
-  snapshot: CaseSnapshot; t: Translate; locale: string; newCount?: number;
+export function CoverSheet({ snapshot, t, locale, newCount = 0, footer }: {
+  snapshot: CaseSnapshot; t: Translate; locale: string; newCount?: number; footer?: string;
 }) {
   const fields: [string, string][] = [
     [t("classe"), snapshot.classe || "—"],
@@ -34,8 +34,15 @@ export function CoverSheet({ snapshot, t, locale, newCount = 0 }: {
     <article className="cover" aria-label={t("cover")}>
       <div className="cover-body">
         <header className="cover-head">
-          <p className="cover-kicker">{snapshot.tribunalNome}</p>
-          <h2 className="cover-number">{snapshot.numeroFormatado}</h2>
+          <div>
+            <p className="cover-kicker">{snapshot.tribunalNome}</p>
+            <h2 className="cover-number">{snapshot.numeroFormatado}</h2>
+          </div>
+          {newCount > 0 && (
+            <span className="cover-seal" aria-label={t("newMoves", { n: newCount })}>
+              <span className="cover-seal-count num">{newCount}</span>
+            </span>
+          )}
         </header>
         <dl className="cover-fields">
           {fields.map(([label, value]) => (
@@ -101,6 +108,7 @@ export function CoverSheet({ snapshot, t, locale, newCount = 0 }: {
             </ol>
           )}
         </section>
+        {footer && <p className="cover-foot">{footer}</p>}
       </div>
     </article>
   );

@@ -56,8 +56,11 @@ test("fluxo completo: cadastro, escritório, consulta, capa, alerta, plano", asy
   await expect(detailTag).toHaveValue("Urgente");
 
   await page.getByLabel("Nota interna").fill("Cobrar manifestação do cliente");
-  await page.getByRole("button", { name: "Salvar nota" }).click();
+  await page.getByLabel("Nota interna").blur();
   await expect(page.getByText("Nota salva.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Salvar nota" })).toHaveCount(0);
+  await expect(page.locator(".cover-seal")).toBeVisible();
+  await expect(page.locator(".cover-foot")).toContainText("Última consulta:");
 
   // secondary actions inside "..." menu in detail
   await page.getByRole("button", { name: "Mais ações" }).click();
