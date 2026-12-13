@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { api, ApiError, type User } from "./api";
 import { errorKey, LANGS, type Lang, type Translate } from "./i18n";
-import { Field, Picker, BrandMark } from "./components";
+import { Field, BrandMark } from "./components";
+import { LanguagePicker } from "./LanguagePicker";
 
 export type AuthMode = "login" | "register" | "forgot" | "reset";
 
@@ -50,8 +51,8 @@ export function AuthPanel({ t, lang, onLang, mode, setMode, resetToken, onAuthed
     <div className="auth-page">
       <header className="landing-top">
         <span className="brand"><BrandMark label="DZ" small /><strong>Dozra</strong></span>
-        <Picker compact label={t("language")} value={lang}
-          options={LANGS.map((l) => ({ value: l.id, label: l.label }))}
+        <LanguagePicker label={t("language")} value={lang}
+          options={LANGS.map((l) => ({ value: l.id, code: l.id.toUpperCase(), name: l.label }))}
           onChange={(v) => onLang(v as Lang)} />
       </header>
       <main className="auth-main">

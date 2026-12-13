@@ -1,6 +1,7 @@
 import { money, PLANS, type CaseSnapshot } from "../shared/core";
 import { LANGS, type Lang, type Translate } from "./i18n";
-import { Picker, BrandMark } from "./components";
+import { BrandMark } from "./components";
+import { LanguagePicker } from "./LanguagePicker";
 import { CoverSheet } from "./Cover";
 
 export function exampleSnapshot(t: Translate): CaseSnapshot {
@@ -41,8 +42,8 @@ export function Landing({ t, lang, locale, onLang, onStart, onEnter }: {
           <strong>Dozra</strong>
         </span>
         <div className="landing-top-actions">
-          <Picker compact label={t("language")} value={lang}
-            options={LANGS.map((l) => ({ value: l.id, label: l.label }))}
+          <LanguagePicker label={t("language")} value={lang}
+            options={LANGS.map((l) => ({ value: l.id, code: l.id.toUpperCase(), name: l.label }))}
             onChange={(v) => onLang(v as Lang)} />
           <button type="button" className="btn btn-ghost-light" onClick={onEnter}>
             {t("heroEnter")}
