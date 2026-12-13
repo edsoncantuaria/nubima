@@ -290,7 +290,6 @@ export function DetailPanel({ t, locale, saved, notify, fail, onChange, onBack, 
       <div className="panel-head">
         <button type="button" className="btn btn-ghost" onClick={onBack}>{t("backToShelf")}</button>
         <div className="panel-actions">
-          <span className="muted">{t("lastChecked")}: {formatDateTime(saved.lastCheckedAt, locale)}</span>
           <ActionMenu
             label={t("moreActions")}
             items={[
@@ -318,12 +317,14 @@ export function DetailPanel({ t, locale, saved, notify, fail, onChange, onBack, 
         </div>
       </div>
 
-      <CoverSheet snapshot={snapshotOf(saved)} t={t} locale={locale} newCount={saved.novidades} />
+      <CoverSheet snapshot={snapshotOf(saved)} t={t} locale={locale} newCount={saved.novidades}
+        footer={`${t("lastChecked")}: ${formatDateTime(saved.lastCheckedAt, locale)}`} />
 
       <div className="detail-tools">
         <Field label={t("myNote")}>
           <textarea value={note} rows={3} placeholder={t("notePlaceholder")}
-            onChange={(e) => setNote(e.target.value)} />
+            onChange={(e) => setNote(e.target.value)}
+            onBlur={() => { if (note !== saved.note) void patch({ note }, t("noteSaved")); }} />
         </Field>
         <div className="detail-side">
           <Combobox
@@ -337,10 +338,6 @@ export function DetailPanel({ t, locale, saved, notify, fail, onChange, onBack, 
             clearLabel={t("clearTag")}
             onChange={(tag) => void patch({ tag }, t("noteSaved"))}
           />
-          <button type="button" className="btn btn-ghost"
-            onClick={() => void patch({ note }, t("noteSaved"))}>
-            {t("saveNote")}
-          </button>
         </div>
       </div>
 
