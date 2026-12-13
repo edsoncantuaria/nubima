@@ -37,7 +37,7 @@ export const en: Dict = {
   newPassword: "New password",
   createAccount: "Create account",
   enterShelf: "Open the shelf",
-  forgotPassword: "Forgot password",
+  forgotPassword: "Recover password",
   sendReset: "Send recovery link",
   resetTitle: "Set a new password",
   saveNewPassword: "Save new password",
