@@ -20,7 +20,7 @@ async function sendMail(to: string, subject: string, text: string): Promise<void
 export async function sendResetEmail(email: string, link: string): Promise<void> {
   await sendMail(
     email,
-    "Dozra — redefinir minha senha / reset my password / restablecer mi contraseña",
+    "Dozra — redefinir senha / reset password / restablecer contraseña",
     `Abra o link para definir uma nova senha (válido por 1 hora):\n${link}\n\n` +
       `Open the link to set a new password (valid for 1 hour):\n${link}\n\n` +
       `Abre el enlace para definir una nueva contraseña (válido por 1 hora):\n${link}`,
@@ -33,7 +33,7 @@ export async function sendMovementAlert(email: string, numeroFormatado: string, 
     email,
     `Dozra — movimentação nova no processo ${numeroFormatado}`,
     `O processo ${numeroFormatado} teve uma movimentação nova: ${movementName}.\n` +
-      `Abra meus autos no Dozra para ver a capa atualizada: ${appUrl}\n\n` +
+      `Abra os autos no Dozra para ver a capa atualizada: ${appUrl}\n\n` +
       `Case ${numeroFormatado} has a new movement: ${movementName}. Open Dozra to see the updated cover: ${appUrl}`,
   );
 }

@@ -76,22 +76,22 @@ try {
 
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(base);
-  await page.getByRole("button", { name: "Consultar meu primeiro processo" }).click();
-  await page.getByLabel("Meu nome").fill("Advogada Exemplo");
-  await page.getByLabel("Meu e-mail").fill("capturas@dozra.example.com");
-  await page.getByLabel("Minha senha").fill("senha-forte-123");
-  await page.getByRole("button", { name: "Criar minha conta" }).click();
-  await page.getByLabel("Nome do meu escritório").fill("Duarte Advocacia Exemplo");
-  await page.getByLabel("Meu CNPJ ou CPF").fill("11222333000181");
+  await page.getByRole("button", { name: "Consultar o primeiro processo" }).click();
+  await page.getByLabel("Nome").fill("Advogada Exemplo");
+  await page.getByLabel("E-mail").fill("capturas@dozra.example.com");
+  await page.getByLabel("Senha").fill("senha-forte-123");
+  await page.getByRole("button", { name: "Criar conta" }).click();
+  await page.getByLabel("Nome do escritório").fill("Duarte Advocacia Exemplo");
+  await page.getByLabel("CNPJ ou CPF").fill("11222333000181");
   writeFileSync("/tmp/dozra-logo.png", makeLogo());
   await page.locator('input[type="file"]').first().setInputFiles("/tmp/dozra-logo.png");
-  await page.getByRole("button", { name: "Criar meu escritório" }).click();
+  await page.getByRole("button", { name: "Criar escritório" }).click();
 
   await page.getByRole("button", { name: "Consultar", exact: true }).first().click();
   await page.getByLabel("Número do processo (CNJ)").fill("10023457320248260100");
   await page.getByRole("button", { name: "Consultar a capa" }).click();
   await page.getByText("Marina Duarte Exemplo").waitFor();
-  await page.getByRole("button", { name: "Guardar na minha estante" }).click();
+  await page.getByRole("button", { name: "Guardar na estante" }).click();
   await page.getByRole("button", { name: "Atualizar esta capa" }).waitFor();
   await page.getByRole("button", { name: "Atualizar esta capa" }).click();
   await page.getByText("Juntada de petição de manifestação").waitFor();
@@ -102,8 +102,8 @@ try {
   await page.getByLabel("Número do processo (CNJ)").fill("50012343720234036100");
   await page.getByRole("button", { name: "Consultar a capa" }).click();
   await page.getByText("Ministério Público Federal").waitFor();
-  await page.getByRole("button", { name: "Guardar na minha estante" }).click();
-  await page.getByRole("button", { name: "Voltar para minha estante" }).click();
+  await page.getByRole("button", { name: "Guardar na estante" }).click();
+  await page.getByRole("button", { name: "Voltar para a estante" }).click();
   await page.getByText("Alertas aguardando envio").waitFor();
   await page.waitForTimeout(5600);
   await page.screenshot({ path: "capturas/estante-1440.png" });

@@ -1,6 +1,6 @@
 # Dozra
 
-Consulta procesal en la base pública DataJud/CNJ: escribo el número único CNJ, veo la carátula del expediente (clase, asunto, órgano juzgador, partes) y la hoja de actuaciones con sello de fecha, guardo el proceso en mi estante y recibo un correo cuando aparece un movimiento nuevo.
+Consulta procesal en la base pública DataJud/CNJ: consulta por el número único CNJ, carátula del expediente (clase, asunto, órgano juzgador, partes), hoja de actuaciones con sello de fecha, estante de procesos seguidos y correo cuando aparece un movimiento nuevo.
 
 ![Landing de Dozra](docs/assets/landing-1440.png)
 ![Carátula del proceso](docs/assets/capa-1440.png)
@@ -13,7 +13,7 @@ Consulta procesal en la base pública DataJud/CNJ: escribo el número único CNJ
 - Estante de procesos seguidos: tabla densa, búsqueda, etiquetas propias, notas internas, archivar/quitar (modal propio), actualizar uno o todos, detección de movimiento nuevo, alerta por correo vía SMTP (sin SMTP la alerta queda visiblemente pendiente — nada fingido), exportación CSV e informe imprimible.
 - Cuenta y despacho: registro/login/logout, sesión en cookie HttpOnly, contraseña con scrypt, recuperación por correo SMTP (el token nunca aparece en pantalla ni en logs), rate limit, autorización por dueño, logo del despacho con validación por magic bytes, vista previa/cambio/remoción.
 - Cobro: planes con límite de procesos, checkout Mercado Pago o Stripe por entorno, 1–12 cuotas, pago parcial (pago una parte ahora y el resto después), webhooks con firma verificada, historial/recibos. Sin proveedor configurado, el checkout falla con error claro.
-- Interfaz en pt-BR, inglés y español, primera persona donde habla el usuario. Cero UI nativa: selector, modal, toast, botón de archivo y popover ⓘ propios.
+- Interfaz en pt-BR, inglés y español, copy neutra, sin primera persona. Cero UI nativa: selector, modal, toast, botón de archivo y popover ⓘ propios.
 
 ## Stack
 

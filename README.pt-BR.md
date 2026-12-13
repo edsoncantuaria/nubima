@@ -1,6 +1,6 @@
 # Dozra
 
-Consulta processual na base pública DataJud/CNJ: digito o número único CNJ, vejo a capa dos autos (classe, assunto, órgão julgador, partes) e a folha de andamento com carimbo de data, guardo o processo na minha estante e recebo e-mail quando aparece movimentação nova.
+Consulta processual na base pública DataJud/CNJ: consulta pelo número único CNJ, capa dos autos (classe, assunto, órgão julgador, partes), folha de andamento com carimbo de data, estante de processos acompanhados e e-mail quando aparece movimentação nova.
 
 ![Landing do Dozra](docs/assets/landing-1440.png)
 ![Capa do processo](docs/assets/capa-1440.png)
@@ -12,8 +12,8 @@ Consulta processual na base pública DataJud/CNJ: digito o número único CNJ, v
 - Consulta real ao DataJud pelo número CNJ: dígito verificador (módulo 97) conferido, tribunal derivado do segmento J.TR (TJ*, TRF1–6, TRT1–24, TST, STJ, STF, TSE/TRE, STM/TJM), `POST api_publica_<alias>/_search` com `Authorization: APIKey`. Sem `DATAJUD_API_KEY`, o app avisa com clareza e não mostra dado inventado. Processo em sigilo (`nivelSigilo`) mostra só o que o tribunal publicou.
 - Estante de processos acompanhados: tabela densa, busca, etiquetas próprias, notas internas, arquivar/remover (modal próprio), atualizar um ou todos, detecção de movimentação nova, alerta por e-mail via SMTP (sem SMTP o alerta fica visivelmente pendente — nada fingido), exportação CSV e relatório imprimível.
 - Conta e escritório: cadastro/login/logout, sessão em cookie HttpOnly, senha com scrypt, recuperação por e-mail SMTP (token nunca aparece na tela nem em log), rate limit, autorização por dono, logo do escritório com validação por magic bytes, prévia/troca/remoção.
-- Cobrança: planos com limite de processos, checkout Mercado Pago ou Stripe por ambiente, 1–12x, pagamento parcial (pago uma parte agora e o resto depois), webhooks com assinatura verificada, histórico/recibos. Sem provedor configurado, o checkout falha com erro claro.
-- Interface em pt-BR, inglês e espanhol, primeira pessoa onde o usuário fala. Zero UI nativa: seletor, modal, toast, botão de arquivo e popover ⓘ próprios.
+- Cobrança: planos com limite de processos, checkout Mercado Pago ou Stripe por ambiente, 1–12x, pagamento parcial (uma parte agora e o resto depois), webhooks com assinatura verificada, histórico/recibos. Sem provedor configurado, o checkout falha com erro claro.
+- Interface em pt-BR, inglês e espanhol, copy neutra, sem primeira pessoa. Zero UI nativa: seletor, modal, toast, botão de arquivo e popover ⓘ próprios.
 
 ## Stack
 

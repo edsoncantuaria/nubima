@@ -1,6 +1,6 @@
 # Dozra
 
-Case lookup on Brazil's DataJud/CNJ public base: I type the unified CNJ number, see the case cover (class, subject, judging body, parties) and the docket sheet with date stamps, keep the file on my shelf, and get an email when a new movement appears.
+Case lookup on Brazil's DataJud/CNJ public base: lookup by the unified CNJ number, case cover (class, subject, judging body, parties), docket sheet with date stamps, a shelf of followed cases and an email when a new movement appears.
 
 ![Dozra landing](docs/assets/landing-1440.png)
 ![Case cover](docs/assets/capa-1440.png)
@@ -13,7 +13,7 @@ Case lookup on Brazil's DataJud/CNJ public base: I type the unified CNJ number, 
 - Shelf of followed cases: dense table, search, own tags, internal notes, archive/remove (own modal), refresh one or all, new-movement detection, email alert via SMTP (without SMTP the alert stays visibly pending — never faked), CSV export and printable report.
 - Account and office: register/login/logout, HttpOnly session cookie, scrypt password hashing, password recovery by SMTP email (no token ever shown on screen or log), rate limits, per-owner authorization, office logo upload with magic-byte validation, preview/change/remove.
 - Billing: plans with case limits, Mercado Pago or Stripe checkout by environment, 1–12 installments, partial payment (pay part now, the rest later), signature-verified webhooks, payment history/receipts. Without a provider configured, checkout fails clearly.
-- Interface in pt-BR, English and Spanish, first person where the user speaks. No native browser UI: own picker, modal, toast, file button and info popover.
+- Interface in pt-BR, English and Spanish, neutral copy, no first person. No native browser UI: own picker, modal, toast, file button and info popover.
 
 ## Stack
 
