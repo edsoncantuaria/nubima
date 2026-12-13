@@ -35,6 +35,7 @@ export function App() {
   const [cases, setCases] = useState<SavedCase[]>([]);
   const [archived, setArchived] = useState(false);
   const [alerts, setAlerts] = useState<AlertItem[]>([]);
+  const [smtpConfigured, setSmtpConfigured] = useState(false);
   const [selected, setSelected] = useState<SavedCase | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const toastId = useRef(0);
@@ -76,6 +77,7 @@ export function App() {
       setCases(list);
       const alertData = await api.alerts();
       setAlerts(alertData.alerts);
+      setSmtpConfigured(alertData.smtpConfigured);
     } catch (err) {
       fail(err);
     }
@@ -176,6 +178,7 @@ export function App() {
         {view === "shelf" && (
           <ShelfPanel t={t} locale={locale} cases={cases} archived={archived}
             setArchived={setArchived} alerts={alerts}
+            smtpConfigured={config?.smtpConfigured ?? smtpConfigured}
             onOpen={(saved) => {
               api.getCase(saved.id).then(({ case: fresh }) => {
                 setSelected(fresh);
