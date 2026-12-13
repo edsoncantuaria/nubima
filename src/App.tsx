@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { formatCnj, isValidCnj, type CaseSnapshot } from "../shared/core";
 import {
   api, ApiError, type AlertItem, type AppConfig, type Company, type SavedCase, type User,
@@ -6,7 +6,7 @@ import {
 import {
   errorKey, LANGS, localeOf, translate, type Key, type Lang, type Translate,
 } from "./i18n";
-import { Field, InfoTip, Picker, Seal, Toasts, type Toast } from "./components";
+import { Field, InfoTip, Picker, BrandMark, Toasts, type Toast } from "./components";
 import { CoverSheet } from "./Cover";
 import { DetailPanel, ShelfPanel } from "./Shelf";
 import { Landing } from "./Landing";
@@ -116,11 +116,11 @@ export function App() {
     );
   }
 
-  const navItems: { view: View; label: string; icon: string }[] = [
-    { view: "shelf", label: t("navShelf"), icon: "▦" },
-    { view: "search", label: t("navSearch"), icon: "⌕" },
-    { view: "billing", label: t("navBilling"), icon: "◈" },
-    { view: "office", label: t("navOffice"), icon: "⚖" },
+  const navItems: { view: View; label: string; icon: ReactNode }[] = [
+    { view: "shelf", label: t("navShelf"), icon: <IconShelf /> },
+    { view: "search", label: t("navSearch"), icon: <IconSearch /> },
+    { view: "billing", label: t("navBilling"), icon: <IconBilling /> },
+    { view: "office", label: t("navOffice"), icon: <IconOffice /> },
   ];
   const activeNav = view === "detail" ? "shelf" : view;
 
@@ -131,7 +131,7 @@ export function App() {
           {company?.hasLogo ? (
             <img className="rail-logo" src={`/api/companies/${company.id}/logo`} alt={company.name} />
           ) : (
-            <Seal label="DZ" small />
+            <BrandMark label="DZ" small />
           )}
           <div className="rail-brand-text">
             <strong>Dozra</strong>
@@ -154,7 +154,7 @@ export function App() {
             options={LANGS.map((l) => ({ value: l.id, label: l.label }))}
             onChange={(v) => setLang(v as Lang)} />
           <p className="rail-user">{user.name}<span>{user.email}</span></p>
-          <button type="button" className="btn btn-ghost-light" onClick={logout}>
+          <button type="button" className="btn btn-ghost" onClick={logout}>
             {t("logout")}
           </button>
         </div>
@@ -269,14 +269,14 @@ function SearchPanel({ t, locale, config, notify, fail, onSaved }: {
             <InfoTip text={t("cnjInfo")} label={t("aboutCnj")} />
           </span>
         </Field>
-        <button type="button" className="btn btn-seal" disabled={!valid || busy} onClick={consult}>
+        <button type="button" className="btn btn-primary" disabled={!valid || busy} onClick={consult}>
           {busy ? t("consulting") : t("consult")}
         </button>
       </div>
       {preview && (
         <>
           <CoverSheet snapshot={preview} t={t} locale={locale} />
-          <button type="button" className="btn btn-seal btn-large" disabled={busy} onClick={save}>
+          <button type="button" className="btn btn-primary btn-large" disabled={busy} onClick={save}>
             {t("saveToShelf")}
           </button>
         </>
@@ -285,3 +285,46 @@ function SearchPanel({ t, locale, config, notify, fail, onSaved }: {
   );
 }
 
+
+function iconProps() {
+  return {
+    width: 16, height: 16, viewBox: "0 0 24 24", fill: "none",
+    stroke: "currentColor", strokeWidth: 1.8,
+    strokeLinecap: "round" as const, strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+}
+function IconShelf() {
+  return (
+    <svg {...iconProps()}>
+      <path d="M4 5a1 1 0 0 1 1-1h3v16H5a1 1 0 0 1-1-1z" />
+      <path d="M11 4h3v16h-3z" />
+      <path d="m17.5 4.6 2.9.8-4 15.5-2.9-.8z" />
+    </svg>
+  );
+}
+function IconSearch() {
+  return (
+    <svg {...iconProps()}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.8-3.8" />
+    </svg>
+  );
+}
+function IconBilling() {
+  return (
+    <svg {...iconProps()}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M3 10h18" />
+    </svg>
+  );
+}
+function IconOffice() {
+  return (
+    <svg {...iconProps()}>
+      <path d="M4 21h16" />
+      <path d="M6 21v-9M10 21v-9M14 21v-9M18 21v-9" />
+      <path d="m12 3 9 5H3z" />
+    </svg>
+  );
+}

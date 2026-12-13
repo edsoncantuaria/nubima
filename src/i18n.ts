@@ -29,7 +29,7 @@ const pt = {
   how1Title: "Eu digito o número CNJ",
   how1Text: "A máscara confere o dígito verificador e o tribunal sai do próprio número, sem eu escolher em lista.",
   how2Title: "Eu vejo a capa aberta",
-  how2Text: "Classe, assunto, órgão julgador, partes e a folha de andamento com carimbo de data, na ordem do tribunal.",
+  how2Text: "Classe, assunto, órgão julgador, partes e a folha de andamento em ordem cronológica.",
   how3Title: "Eu sou avisado do andamento novo",
   how3Text: "Ao atualizar meus autos, o Dozra compara as movimentações e me manda e-mail quando aparece uma nova.",
   plansTitle: "Meus planos",

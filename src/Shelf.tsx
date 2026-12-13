@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { TAGS, type CaseSnapshot } from "../shared/core";
 import { api, type AlertItem, type SavedCase } from "./api";
 import type { Key, Translate } from "./i18n";
-import { Field, Modal, Picker, Seal } from "./components";
+import { Field, Modal, Picker } from "./components";
 import { CoverSheet, formatDate, formatDateTime } from "./Cover";
 
 function snapshotOf(saved: SavedCase): CaseSnapshot {
@@ -47,7 +47,7 @@ export function ShelfPanel({ t, locale, cases, archived, setArchived, alerts, on
           <button type="button" className="btn btn-ghost" onClick={() => window.print()}>
             {t("printReport")}
           </button>
-          <button type="button" className="btn btn-seal" onClick={onSearch}>
+          <button type="button" className="btn btn-primary" onClick={onSearch}>
             {t("consultNow")}
           </button>
         </div>
@@ -83,9 +83,8 @@ export function ShelfPanel({ t, locale, cases, archived, setArchived, alerts, on
 
       {visible.length === 0 ? (
         <div className="empty-shelf">
-          <Seal label="DZ" />
           <p>{t("shelfEmpty")}</p>
-          <button type="button" className="btn btn-seal" onClick={onSearch}>
+          <button type="button" className="btn btn-primary" onClick={onSearch}>
             {t("consultNow")}
           </button>
         </div>
@@ -184,7 +183,7 @@ export function DetailPanel({ t, locale, saved, notify, fail, onChange, onBack, 
         <button type="button" className="btn btn-ghost" onClick={onBack}>{t("backToShelf")}</button>
         <div className="panel-actions">
           <span className="muted">{t("lastChecked")}: {formatDateTime(saved.lastCheckedAt, locale)}</span>
-          <button type="button" className="btn btn-seal" disabled={busy} onClick={refresh}>
+          <button type="button" className="btn btn-primary" disabled={busy} onClick={refresh}>
             {busy ? t("consulting") : t("refreshCase")}
           </button>
           <button type="button" className="btn btn-ghost" onClick={() => window.print()}>
@@ -207,7 +206,7 @@ export function DetailPanel({ t, locale, saved, notify, fail, onChange, onBack, 
               ...TAGS.map((tag) => ({ value: tag, label: t(`tag.${tag}` as Key) })),
             ]}
             onChange={(tag) => void patch({ tag }, t("noteSaved"))} />
-          <button type="button" className="btn btn-seal"
+          <button type="button" className="btn btn-primary"
             onClick={() => void patch({ note }, t("noteSaved"))}>
             {t("saveNote")}
           </button>

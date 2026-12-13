@@ -33,12 +33,9 @@ function makeLogo() {
   for (let y = 0; y < size; y += 1) {
     const row = Buffer.alloc(1 + size * 4);
     for (let x = 0; x < size; x += 1) {
-      const spine = x < 34;
-      const dx = x - 96; const dy = y - 80;
-      const seal = dx * dx + dy * dy < 34 * 34;
-      const ring = dx * dx + dy * dy < 42 * 42;
-      const [r, g, b] = seal ? [140, 47, 14] : ring ? [227, 205, 178]
-        : spine ? [62, 23, 10] : [92, 36, 16];
+      const mark = x >= 40 && x < 120 && y >= 40 && y < 120;
+      const bar = x >= 40 && x < 48 && y >= 40 && y < 120;
+      const [r, g, b] = bar ? [154, 59, 38] : mark ? [31, 35, 40] : [247, 248, 250];
       row.set([r, g, b, 255], 1 + x * 4);
     }
     rows.push(row);

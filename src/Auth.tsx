@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { api, ApiError, type User } from "./api";
 import { errorKey, LANGS, type Lang, type Translate } from "./i18n";
-import { Field, Picker, Seal } from "./components";
+import { Field, Picker, BrandMark } from "./components";
 
 export type AuthMode = "login" | "register" | "forgot" | "reset";
 
@@ -48,16 +48,14 @@ export function AuthPanel({ t, lang, onLang, mode, setMode, resetToken, onAuthed
 
   return (
     <div className="auth-page">
-      <div className="landing-spine" aria-hidden="true" />
       <header className="landing-top">
-        <span className="brand"><Seal label="DZ" small /><strong>Dozra</strong></span>
+        <span className="brand"><BrandMark label="DZ" small /><strong>Dozra</strong></span>
         <Picker compact label={t("language")} value={lang}
           options={LANGS.map((l) => ({ value: l.id, label: l.label }))}
           onChange={(v) => onLang(v as Lang)} />
       </header>
       <main className="auth-main">
         <form className="auth-card" onSubmit={submit}>
-          <Seal label="DZ" />
           <h1>{title}</h1>
           {mode === "register" && (
             <Field label={t("myName")}>
@@ -78,7 +76,7 @@ export function AuthPanel({ t, lang, onLang, mode, setMode, resetToken, onAuthed
                 autoComplete={mode === "login" ? "current-password" : "new-password"} required />
             </Field>
           )}
-          <button type="submit" className="btn btn-seal btn-large" disabled={busy}>
+          <button type="submit" className="btn btn-primary btn-large" disabled={busy}>
             {mode === "register" ? t("createAccount")
               : mode === "forgot" ? t("sendReset")
               : mode === "reset" ? t("saveNewPassword")

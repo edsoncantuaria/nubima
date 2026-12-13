@@ -1,6 +1,6 @@
 import { money, PLANS, type CaseSnapshot } from "../shared/core";
 import { LANGS, type Lang, type Translate } from "./i18n";
-import { Picker, Seal } from "./components";
+import { Picker, BrandMark } from "./components";
 import { CoverSheet } from "./Cover";
 
 export function exampleSnapshot(t: Translate): CaseSnapshot {
@@ -35,10 +35,9 @@ export function Landing({ t, lang, locale, onLang, onStart, onEnter }: {
 }) {
   return (
     <div className="landing">
-      <div className="landing-spine" aria-hidden="true" />
       <header className="landing-top">
         <span className="brand">
-          <Seal label="DZ" small />
+          <BrandMark label="DZ" small />
           <strong>Dozra</strong>
         </span>
         <div className="landing-top-actions">
@@ -56,7 +55,7 @@ export function Landing({ t, lang, locale, onLang, onStart, onEnter }: {
           <p className="landing-kicker">{t("tagline")}</p>
           <h1>{t("heroTitle")}</h1>
           <p className="landing-text">{t("heroText")}</p>
-          <button type="button" className="btn btn-seal btn-large" onClick={onStart}>
+          <button type="button" className="btn btn-primary btn-large" onClick={onStart}>
             {t("heroCta")}
           </button>
           <h2 className="how-title">{t("howTitle")}</h2>

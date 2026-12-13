@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-export function Seal({ label, small = false }: { label: string; small?: boolean }) {
+export function BrandMark({ label, small = false }: { label: string; small?: boolean }) {
   return (
-    <span className={small ? "seal seal-small" : "seal"} aria-hidden="true">
-      <span className="seal-ring">{label}</span>
+    <span className={small ? "brand-mark brand-mark-small" : "brand-mark"} aria-hidden="true">
+      <span className="brand-mark-text">{label}</span>
     </span>
   );
 }

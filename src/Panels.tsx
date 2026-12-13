@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { money, parseMoneyInput, PLANS } from "../shared/core";
 import { api, ApiError, type Billing, type Company, type User } from "./api";
 import { errorKey, type Key, type Translate } from "./i18n";
-import { Field, FileButton, Picker, Seal } from "./components";
+import { Field, FileButton, Picker, BrandMark } from "./components";
 import { formatDateTime } from "./Cover";
 
 type Notify = (text: string, kind?: "ok" | "error") => void;
@@ -70,7 +70,7 @@ export function OfficePanel({ t, company, onSaved, notify, first = false }: {
             ) : currentLogo ? (
               <img className="logo-preview" src={currentLogo} alt={t("officeLogo")} />
             ) : (
-              <Seal label="DZ" small />
+              <BrandMark label="DZ" small />
             )}
             <div className="logo-actions">
               <FileButton
@@ -86,7 +86,7 @@ export function OfficePanel({ t, company, onSaved, notify, first = false }: {
           </div>
           <span className="field-hint">{preview || currentLogo ? t("logoHint") : t("noLogo")}</span>
         </div>
-        <button type="submit" className="btn btn-seal" disabled={busy}>
+        <button type="submit" className="btn btn-primary" disabled={busy}>
           {company ? t("saveOffice") : t("createOffice")}
         </button>
       </form>
@@ -186,7 +186,7 @@ export function BillingPanel({ t, locale, user, notify }: {
             onChange={(e) => setAmount(e.target.value)} />
         </Field>
       </div>
-      <button type="button" className="btn btn-seal" disabled={busy || !providerReady}
+      <button type="button" className="btn btn-primary" disabled={busy || !providerReady}
         onClick={checkout}>
         {t("checkout")}
       </button>

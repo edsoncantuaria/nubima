@@ -1,6 +1,5 @@
 import type { CaseSnapshot } from "../shared/core";
 import type { Translate } from "./i18n";
-import { Seal } from "./components";
 
 export function formatDate(value: string, locale: string): string {
   if (!value) return "—";
@@ -16,15 +15,6 @@ export function formatDateTime(value: string, locale: string): string {
     day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
   }).format(date);
 }
-export function stampParts(value: string, locale: string): { day: string; rest: string } {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return { day: "—", rest: value };
-  return {
-    day: new Intl.DateTimeFormat(locale, { day: "2-digit" }).format(date),
-    rest: new Intl.DateTimeFormat(locale, { month: "short", year: "numeric" }).format(date),
-  };
-}
-
 export function CoverSheet({ snapshot, t, locale }: {
   snapshot: CaseSnapshot; t: Translate; locale: string;
 }) {
@@ -42,14 +32,10 @@ export function CoverSheet({ snapshot, t, locale }: {
   ];
   return (
     <article className="cover" aria-label={t("cover")}>
-      <div className="cover-spine" aria-hidden="true" />
       <div className="cover-body">
         <header className="cover-head">
-          <div>
-            <p className="cover-kicker">{snapshot.tribunalNome}</p>
-            <h2 className="cover-number">{snapshot.numeroFormatado}</h2>
-          </div>
-          <Seal label="DZ" />
+          <p className="cover-kicker">{snapshot.tribunalNome}</p>
+          <h2 className="cover-number">{snapshot.numeroFormatado}</h2>
         </header>
         <dl className="cover-fields">
           {fields.map(([label, value]) => (
@@ -83,24 +69,17 @@ export function CoverSheet({ snapshot, t, locale }: {
             <p className="muted">{t("noMovements")}</p>
           ) : (
             <ol className="movement-list">
-              {snapshot.movimentos.map((movement, i) => {
-                const stamp = stampParts(movement.at, locale);
-                return (
-                  <li key={`${movement.at}-${movement.name}-${i}`} className="movement">
-                    <span className="date-stamp" aria-hidden="true">
-                      <strong>{stamp.day}</strong>
-                      <small>{stamp.rest}</small>
-                    </span>
-                    <div className="movement-text">
-                      <p className="movement-name">{movement.name}</p>
-                      <p className="movement-meta">{formatDateTime(movement.at, locale)}</p>
-                      {movement.complements.length > 0 && (
-                        <p className="movement-complements">{movement.complements.join(" · ")}</p>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
+              {snapshot.movimentos.map((movement, i) => (
+                <li key={`${movement.at}-${movement.name}-${i}`} className="movement">
+                  <span className="movement-date">{formatDateTime(movement.at, locale)}</span>
+                  <div className="movement-text">
+                    <p className="movement-name">{movement.name}</p>
+                    {movement.complements.length > 0 && (
+                      <p className="movement-complements">{movement.complements.join(" · ")}</p>
+                    )}
+                  </div>
+                </li>
+              ))}
             </ol>
           )}
         </section>
