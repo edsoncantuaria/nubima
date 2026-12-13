@@ -92,8 +92,8 @@ try {
   await page.getByRole("button", { name: "Consultar a capa" }).click();
   await page.getByText("Marina Duarte Exemplo").waitFor();
   await page.getByRole("button", { name: "Guardar na estante" }).click();
-  await page.getByRole("button", { name: "Atualizar esta capa" }).waitFor();
-  await page.getByRole("button", { name: "Atualizar esta capa" }).click();
+  await page.getByRole("button", { name: "Atualizar capa" }).waitFor();
+  await page.getByRole("button", { name: "Atualizar capa" }).click();
   await page.getByText("Juntada de petição de manifestação").waitFor();
   await page.waitForTimeout(5600);
   await page.screenshot({ path: "capturas/capa-1440.png" });
@@ -104,7 +104,7 @@ try {
   await page.getByText("Ministério Público Federal").waitFor();
   await page.getByRole("button", { name: "Guardar na estante" }).click();
   await page.getByRole("button", { name: "Voltar para a estante" }).click();
-  await page.getByText("Alertas aguardando envio").waitFor();
+  await page.getByRole("button", { name: /alerta\(s\) pendente\(s\)/ }).waitFor();
   await page.waitForTimeout(5600);
   await page.screenshot({ path: "capturas/estante-1440.png" });
 
@@ -115,7 +115,7 @@ try {
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator(".shelf-row").first().click();
-  await page.getByRole("button", { name: "Atualizar esta capa" }).waitFor();
+  await page.getByRole("button", { name: "Atualizar capa" }).waitFor();
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(5600);
   await page.evaluate(() => window.scrollTo(0, 0));

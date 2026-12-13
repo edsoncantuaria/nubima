@@ -39,23 +39,61 @@ test("fluxo completo: cadastro, escritório, consulta, capa, alerta, plano", asy
   await expect(page.getByText("Conclusos para decisão")).toBeVisible();
 
   await page.getByRole("button", { name: "Guardar na estante" }).click();
-  await expect(page.getByRole("button", { name: "Atualizar esta capa" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Atualizar capa" })).toBeVisible();
+  await expect(page.locator("ol.movement-timeline")).toBeVisible();
 
   // the double adds a movement on the third lookup -> alert pending (no SMTP)
-  await page.getByRole("button", { name: "Atualizar esta capa" }).click();
+  await page.getByRole("button", { name: "Atualizar capa" }).click();
   await expect(page.getByText("Juntada de petição de manifestação")).toBeVisible();
-  await expect(page.getByText(/Encontrei 1 movimentação/)).toBeVisible();
+  await expect(page.getByText(/1 movimentação\(ões\) nova\(s\) encontrada\(s\)/)).toBeVisible();
+  await expect(page.locator(".timeline-new-badge")).toBeVisible();
+
+  // tag combobox in detail
+  const detailTag = page.getByRole("combobox", { name: "Etiqueta" });
+  await detailTag.click();
+  await detailTag.fill("Urg");
+  await page.getByRole("option", { name: "Urgente" }).click();
+  await expect(detailTag).toHaveValue("Urgente");
 
   await page.getByLabel("Nota interna").fill("Cobrar manifestação do cliente");
   await page.getByRole("button", { name: "Salvar nota" }).click();
   await expect(page.getByText("Nota salva.")).toBeVisible();
 
-  await page.getByRole("button", { name: "Voltar para a estante" }).click();
-  await expect(page.getByText("Alertas aguardando envio")).toBeVisible();
-  await expect(page.getByText("1002345-73.2024.8.26.0100").first()).toBeVisible();
+  // secondary actions inside "..." menu in detail
+  await page.getByRole("button", { name: "Mais ações" }).click();
+  await expect(page.getByRole("menuitem", { name: "Arquivar" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "Remover da estante" })).toBeVisible();
+  await page.keyboard.press("Escape");
 
+  await page.getByRole("button", { name: "Voltar para a estante" }).click();
+  await expect(page.getByText("1002345-73.2024.8.26.0100").first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Consultar processo" })).toBeVisible();
+
+  // SMTP badge opens configuration + pending alerts drawer (no permanent banner)
+  await expect(page.locator(".notice-warn")).toHaveCount(0);
+  await page.getByRole("button", { name: /1 alerta\(s\) pendente\(s\)/ }).click();
+  const drawer = page.getByRole("dialog", { name: "Alertas e configuração SMTP" });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByText("SMTP_HOST")).toBeVisible();
+  await expect(drawer.getByText(/Juntada de petição de manifestação/)).toBeVisible();
+  await drawer.getByRole("button", { name: "Fechar" }).click();
+  await expect(drawer).toBeHidden();
+
+  // tag combobox filter + removable chip on shelf
+  const shelfTag = page.getByRole("combobox", { name: "Etiqueta" });
+  await shelfTag.click();
+  await shelfTag.fill("Urg");
+  await page.getByRole("option", { name: "Urgente" }).click();
+  const tagChip = page.getByRole("button", { name: /Etiqueta: Urgente/ });
+  await expect(tagChip).toBeVisible();
+  await expect(page.getByText("1002345-73.2024.8.26.0100").first()).toBeVisible();
+  await tagChip.click();
+  await expect(tagChip).toBeHidden();
+
+  // secondary actions in shelf "..." menu including CSV export
+  await page.getByRole("button", { name: "Mais ações" }).click();
   const csvDownload = page.waitForEvent("download");
-  await page.getByRole("link", { name: "Exportar processos em CSV" }).click();
+  await page.getByRole("menuitem", { name: "Exportar processos em CSV" }).click();
   const csv = await csvDownload;
   expect(csv.suggestedFilename()).toBe("dozra-processos.csv");
 

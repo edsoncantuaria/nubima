@@ -15,8 +15,8 @@ export function formatDateTime(value: string, locale: string): string {
     day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
   }).format(date);
 }
-export function CoverSheet({ snapshot, t, locale }: {
-  snapshot: CaseSnapshot; t: Translate; locale: string;
+export function CoverSheet({ snapshot, t, locale, newCount = 0 }: {
+  snapshot: CaseSnapshot; t: Translate; locale: string; newCount?: number;
 }) {
   const fields: [string, string][] = [
     [t("classe"), snapshot.classe || "—"],
@@ -63,23 +63,41 @@ export function CoverSheet({ snapshot, t, locale }: {
             </ul>
           )}
         </section>
-        <section className="cover-section">
-          <h3>{t("movements")}</h3>
+        <section className="cover-section cover-timeline-section">
+          <div className="timeline-head">
+            <h3>{t("movements")}</h3>
+            {snapshot.movimentos.length > 0 && (
+              <span className="timeline-count num">
+                {t("timelineCount", { n: snapshot.movimentos.length })}
+              </span>
+            )}
+          </div>
           {snapshot.movimentos.length === 0 ? (
             <p className="muted">{t("noMovements")}</p>
           ) : (
-            <ol className="movement-list">
-              {snapshot.movimentos.map((movement, i) => (
-                <li key={`${movement.at}-${movement.name}-${i}`} className="movement">
-                  <span className="movement-date">{formatDateTime(movement.at, locale)}</span>
-                  <div className="movement-text">
-                    <p className="movement-name">{movement.name}</p>
-                    {movement.complements.length > 0 && (
-                      <p className="movement-complements">{movement.complements.join(" · ")}</p>
-                    )}
-                  </div>
-                </li>
-              ))}
+            <ol className="movement-timeline" aria-label={t("movements")}>
+              {snapshot.movimentos.map((movement, i) => {
+                const isNew = newCount > 0 && i < newCount;
+                const isLatest = i === 0;
+                return (
+                  <li key={`${movement.at}-${movement.name}-${i}`}
+                    className={isNew ? "timeline-item is-new" : isLatest ? "timeline-item is-latest" : "timeline-item"}>
+                    <span className="timeline-date">{formatDateTime(movement.at, locale)}</span>
+                    <span className="timeline-rail" aria-hidden="true">
+                      <span className="timeline-dot" />
+                    </span>
+                    <div className="timeline-content">
+                      <p className="movement-name">
+                        {movement.name}
+                        {isNew && <span className="timeline-new-badge">{t("newMoveBadge")}</span>}
+                      </p>
+                      {movement.complements.length > 0 && (
+                        <p className="movement-complements">{movement.complements.join(" · ")}</p>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
           )}
         </section>
