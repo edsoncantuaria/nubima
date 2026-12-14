@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { StateChevron } from "./components";
 import brFlag from "./assets/flags/br.svg";
 import usFlag from "./assets/flags/us.svg";
 import esFlag from "./assets/flags/es.svg";
@@ -35,7 +36,7 @@ export function LanguagePicker({ label, value, options, onChange, align = "end" 
         onClick={() => setOpen((v) => !v)}>
         <img className="lang-flag" src={FLAGS[current.code]} alt="" width={20} height={15} />
         <span className="lang-code">{current.code}</span>
-        <span className="picker-chevron" aria-hidden="true">▾</span>
+        <StateChevron open={open} />
       </button>
       {open && (
         <ul className="lang-list" role="listbox" aria-label={label}>

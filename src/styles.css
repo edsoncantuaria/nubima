@@ -107,7 +107,7 @@ a:hover { text-decoration: underline; }
   text-align: left; width: 100%; font-size: 13px;
 }
 .picker-btn:hover { background: var(--surface-2); }
-.picker-chevron { color: var(--ink-2); font-size: 11px; }
+.picker-chevron { color: var(--ink-2); flex: none; }
 .picker-list {
   position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 40;
   margin: 0; padding: 4px; list-style: none; background: var(--surface);

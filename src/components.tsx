@@ -1,4 +1,19 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { MorphIcon } from "morphicons/react";
+
+/** Chevron de estado (fechado/aberto) com morph de mola; respeita reduced-motion do sistema. */
+export function StateChevron({ open }: { open: boolean }) {
+  return (
+    <MorphIcon
+      className="picker-chevron"
+      icon={open ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"}
+      size={14}
+      strokeWidth={2}
+      reducedMotion="user"
+      aria-hidden="true"
+    />
+  );
+}
 
 export function BrandMark({ label, small = false }: { label: string; small?: boolean }) {
   return (
@@ -62,7 +77,7 @@ export function Picker({ label, value, options, onChange, compact = false }: {
         aria-labelledby={`picker-${label}`}
         onClick={() => setOpen((v) => !v)}>
         <span>{current?.label ?? value}</span>
-        <span className="picker-chevron" aria-hidden="true">▾</span>
+        <StateChevron open={open} />
       </button>
       {open && (
         <ul className="picker-list" role="listbox" aria-label={label}>
