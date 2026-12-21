@@ -2,6 +2,7 @@ import { createHmac } from "node:crypto";
 import { createServer, type Server } from "node:http";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { app } from "../server/app";
+import { one, run } from "../server/db";
 import { addDaysYmd, todayYmd } from "../shared/core";
 
 const PNG_1PX = Buffer.from(
@@ -167,7 +168,7 @@ describe("clientes, prazos, alertas e cobrança", () => {
     const backup = JSON.parse((await owner.call("/api/account/export.json")).text) as Record<string, unknown[]> & { billing: { payments: unknown[] } };
     expect(backup["clients"]).toHaveLength(1);
     expect(backup["cases"]).toHaveLength(1);
-    expect(backup["deadlines"].length).toBeGreaterThanOrEqual(2);
+    expect(backup["deadlines"]?.length).toBeGreaterThanOrEqual(2);
     expect(backup["alerts"]).toHaveLength(1);
     expect(backup.billing.payments.length).toBeGreaterThan(0);
     const empty = JSON.parse((await other.call("/api/account/export.json")).text) as Record<string, unknown[]>;
@@ -183,5 +184,23 @@ describe("clientes, prazos, alertas e cobrança", () => {
     expect((await owner.call(`/api/cases/${caseId}`, { method: "DELETE" })).status).toBe(200);
     expect(((await owner.call("/api/deadlines")).body["deadlines"] as unknown[]).length).toBe(0);
     expect(((await owner.call("/api/alerts")).body["alerts"] as unknown[]).length).toBe(0);
+  });
+
+  it("plano gratuito barra o sexto processo e reativar arquivado respeita o limite", async () => {
+    const full = new Session();
+    await full.register("cheia@nubima.example.com");
+    const uid = one<{ id: number }>("SELECT id FROM users WHERE email = ?", "cheia@nubima.example.com")?.id ?? 0;
+    const now = new Date().toISOString();
+    for (let i = 0; i < 5; i += 1) {
+      run(`INSERT INTO cases (owner_id, numero, numero_formatado, tribunal_alias, tribunal_nome, created_at, updated_at)
+           VALUES (?, ?, ?, 'tjsp', 'TJSP', ?, ?)`, uid, `0000000000000000000${i}`, `n${i}`, now, now);
+    }
+    const blocked = await full.json("/api/cases", "POST", { numero: NUMERO });
+    expect(blocked.status).toBe(403);
+    expect(blocked.body["error"]).toBe("plan-limit");
+    const first = one<{ id: number }>("SELECT id FROM cases WHERE owner_id = ? LIMIT 1", uid)?.id ?? 0;
+    expect((await full.json(`/api/cases/${first}`, "PATCH", { archived: true })).status).toBe(200);
+    expect((await full.json("/api/cases", "POST", { numero: NUMERO })).status).toBe(201);
+    expect((await full.json(`/api/cases/${first}`, "PATCH", { archived: false })).body["error"]).toBe("plan-limit");
   });
 });
