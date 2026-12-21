@@ -14,6 +14,9 @@
 .proof-steps li { display: flex; align-items: center; gap: 4px; padding: 8px 0; font-size: 13px; color: var(--ink-2); border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .proof-steps li.is-current { color: var(--ink); font-weight: 600; border-bottom-color: var(--brass); }
 .proof-steps li.is-past { color: var(--green); }
+.btn-step { border-color: var(--brass); color: var(--brass-hover); font-weight: 600; }
+.step-n { font: 500 12px var(--mono); color: var(--ink-2); }
+.proof-steps li.is-current .step-n { color: var(--brass-hover); }
 .proof-body { flex: 1; display: flex; flex-direction: column; gap: 10px; }
 .proof-msg { display: flex; gap: 6px; align-items: center; font-size: 13.5px; color: var(--red); margin-top: 8px; }
 .proof-msg.is-ok { color: var(--green); }
@@ -47,6 +50,9 @@
   .hero, .land-section { grid-template-columns: minmax(0, 1fr); }
   .limits > div { grid-template-columns: 1fr; gap: 4px; }
   .proof { padding: 14px; min-height: 0; }
-  .proof-steps li { font-size: 11.5px; }
-  .proof-steps li svg { display: none; }
+  .proof-steps li { font-size: 12.5px; justify-content: center; gap: 6px; }
+  .proof-steps li:not(.is-current) .step-l { display: none; }
+  .proof-steps { display: flex; }
+  .proof-steps li { flex: 0 0 34px; }
+  .proof-steps li.is-current { flex: 1; justify-content: flex-start; }
 }

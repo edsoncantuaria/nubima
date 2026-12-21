@@ -88,3 +88,4 @@
   .cnj { font-size: 19px; }
 }
 @media (max-width: 480px) { .filter-row { grid-template-columns: 1fr; } }
+@media (min-width: 960px) { .detail-id { padding-left: 28px; } }

@@ -35,7 +35,7 @@ export function Proof() {
       <ol className="proof-steps">
         {STEPS.map((k, i) => (
           <li key={k} className={i === stage ? "is-current" : i < stage ? "is-past" : ""} aria-current={i === stage ? "step" : undefined}>
-            {i < stage ? <Check size={14} aria-hidden="true" /> : null}{t(k)}
+            {i < stage ? <Check size={14} aria-hidden="true" /> : <span className="step-n" aria-hidden="true">{i + 1}</span>}<span className="step-l">{t(k)}</span>
           </li>
         ))}
       </ol>
@@ -93,14 +93,14 @@ export function Proof() {
       </div>
 
       <div className="proof-actions">
-        {stage === 0 && <Button variant="primary" disabled={diagnosis !== null} onClick={() => setStage(1)}>{t("landValidate")}</Button>}
-        {stage === 1 && <Button variant="primary" onClick={() => setStage(2)}>{t("landTrack")}</Button>}
-        {stage === 2 && <Button variant="primary" onClick={() => setStage(3)}>{t("landSimulate")}</Button>}
-        {stage === 3 && <Button variant="primary" onClick={() => setStage(4)}>{t("landCreateDeadline")}</Button>}
+        {stage === 0 && <Button className="btn-step" disabled={diagnosis !== null} onClick={() => setStage(1)}>{t("landValidate")}</Button>}
+        {stage === 1 && <Button className="btn-step" onClick={() => setStage(2)}>{t("landTrack")}</Button>}
+        {stage === 2 && <Button className="btn-step" onClick={() => setStage(3)}>{t("landSimulate")}</Button>}
+        {stage === 3 && <Button className="btn-step" onClick={() => setStage(4)}>{t("landCreateDeadline")}</Button>}
         {stage === 4 && dl === "open" && <>
           <Button onClick={() => setDl("moved")}>{t("landReschedule")}</Button>
-          <Button variant="primary" onClick={() => setDl("done")}>{t("landDone")}</Button></>}
-        {stage === 4 && dl === "moved" && <Button variant="primary" onClick={() => setDl("done")}>{t("landDone")}</Button>}
+          <Button className="btn-step" onClick={() => setDl("done")}>{t("landDone")}</Button></>}
+        {stage === 4 && dl === "moved" && <Button className="btn-step" onClick={() => setDl("done")}>{t("landDone")}</Button>}
         {stage === 4 && dl === "done" && <Button onClick={restart}>{t("landRestart")}</Button>}
         {stage > 0 && !(stage === 4 && dl === "done") && <Button variant="ghost" onClick={restart}>{t("landRestart")}</Button>}
       </div>

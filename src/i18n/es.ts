@@ -257,6 +257,7 @@ export const es: Record<Key, string> = {
   confirmCancelDlTitle: "¿Cancelar plazo?",
   confirmCancelDlText: "El plazo sale de la agenda, pero queda en el historial como cancelado y puede reabrirse.",
   confirmCancelDlCta: "Cancelar plazo",
+  confirmDeleteDlText: "El plazo se elimina definitivamente y no queda en el historial.",
   dlEmptyTitle: "Ningún plazo aquí",
   dlEmptyText: "Los plazos nacen de un movimiento o se crean directo en el proceso.",
   dlNeedCase: "Seguir un proceso antes de crear un plazo.",

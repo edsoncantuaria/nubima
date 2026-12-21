@@ -257,6 +257,7 @@ export const en: Record<Key, string> = {
   confirmCancelDlTitle: "Cancel deadline?",
   confirmCancelDlText: "The deadline leaves the docket but stays in history as canceled and can be reopened.",
   confirmCancelDlCta: "Cancel deadline",
+  confirmDeleteDlText: "The deadline is deleted for good and does not stay in history.",
   dlEmptyTitle: "No deadlines here",
   dlEmptyText: "Deadlines come from a movement or are created straight on the case.",
   dlNeedCase: "Track a case before creating a deadline.",

@@ -264,6 +264,7 @@ export const pt = {
   confirmCancelDlTitle: "Cancelar prazo?",
   confirmCancelDlText: "O prazo sai da pauta, mas fica no histórico como cancelado e pode ser reaberto.",
   confirmCancelDlCta: "Cancelar prazo",
+  confirmDeleteDlText: "O prazo é excluído de vez e não fica no histórico.",
   dlEmptyTitle: "Nenhum prazo aqui",
   dlEmptyText: "Prazos nascem de uma movimentação ou são criados direto no processo.",
   dlNeedCase: "Acompanhar um processo antes de criar prazo.",

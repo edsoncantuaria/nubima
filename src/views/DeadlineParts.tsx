@@ -116,7 +116,7 @@ export function DeadlineRow({ deadline, onEdit, showCase = true, onOpenCase }: {
     if (ok) await setStatus("canceled", "dlCanceledToast");
   };
   const del = async () => {
-    const ok = await confirm({ title: t("dlDelete"), text: t("confirmCancelDlText"), cta: t("dlDelete"), danger: true });
+    const ok = await confirm({ title: t("dlDelete"), text: t("confirmDeleteDlText"), cta: t("dlDelete"), danger: true });
     if (!ok) return;
     await api.deleteDeadline(deadline.id);
     await reload("deadlines", "cases");
