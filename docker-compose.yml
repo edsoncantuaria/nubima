@@ -1,10 +1,11 @@
 services:
-  dozra:
+  nubima:
     build: .
     ports:
       - "8787:8787"
     environment:
       APP_URL: ${APP_URL:-http://localhost:8787}
+      NUBIMA_DB: ${NUBIMA_DB:-/app/data/nubima.db}
       DATAJUD_API_KEY: ${DATAJUD_API_KEY:-}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
@@ -16,6 +17,6 @@ services:
       MERCADO_PAGO_ACCESS_TOKEN: ${MERCADO_PAGO_ACCESS_TOKEN:-}
       MERCADO_PAGO_WEBHOOK_SECRET: ${MERCADO_PAGO_WEBHOOK_SECRET:-}
     volumes:
-      - dozra-data:/app/data
+      - nubima-data:/app/data
 volumes:
-  dozra-data:
+  nubima-data:

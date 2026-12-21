@@ -6,13 +6,13 @@ import { deflateSync } from "node:zlib";
 const PORT = 8894;
 const MOCK_PORT = 8898;
 const base = `http://127.0.0.1:${PORT}`;
-const dbFile = "/tmp/dozra-screenshots.db";
+const dbFile = "/tmp/nubima-screenshots.db";
 rmSync(dbFile, { force: true });
 mkdirSync("capturas", { recursive: true });
 mkdirSync("docs/assets", { recursive: true });
 
 const server = spawn("node", ["scripts/e2e-server.mjs"], {
-  env: { ...process.env, PORT: String(PORT), MOCK_DATAJUD_PORT: String(MOCK_PORT), DOZRA_DB: dbFile },
+  env: { ...process.env, PORT: String(PORT), MOCK_DATAJUD_PORT: String(MOCK_PORT), NUBIMA_DB: dbFile },
   stdio: "ignore",
 });
 
@@ -78,13 +78,13 @@ try {
   await page.goto(base);
   await page.getByRole("button", { name: "Consultar o primeiro processo" }).click();
   await page.getByLabel("Nome").fill("Advogada Exemplo");
-  await page.getByLabel("E-mail").fill("capturas@dozra.example.com");
+  await page.getByLabel("E-mail").fill("capturas@nubima.example.com");
   await page.getByLabel("Senha").fill("senha-forte-123");
   await page.getByRole("button", { name: "Criar conta" }).click();
   await page.getByLabel("Nome do escritório").fill("Duarte Advocacia Exemplo");
   await page.getByLabel("CNPJ ou CPF").fill("11222333000181");
-  writeFileSync("/tmp/dozra-logo.png", makeLogo());
-  await page.locator('input[type="file"]').first().setInputFiles("/tmp/dozra-logo.png");
+  writeFileSync("/tmp/nubima-logo.png", makeLogo());
+  await page.locator('input[type="file"]').first().setInputFiles("/tmp/nubima-logo.png");
   await page.getByRole("button", { name: "Criar escritório" }).click();
 
   await page.getByRole("button", { name: "Consultar", exact: true }).first().click();

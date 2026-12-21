@@ -75,7 +75,7 @@ const jsonInit = (body: unknown, method = "POST"): RequestInit => ({
 describe("fluxo completo da API", () => {
   it("cadastro, escritório com logo, consulta, acompanhamento e alerta", async () => {
     const reg = await call("/api/auth/register", jsonInit({
-      name: "Advogada Exemplo", email: "teste@dozra.example.com", password: "senha-forte-123",
+      name: "Advogada Exemplo", email: "teste@nubima.example.com", password: "senha-forte-123",
     }));
     expect(reg.status).toBe(201);
     expect(reg.headers.get("set-cookie")).toContain("HttpOnly");
@@ -134,7 +134,7 @@ describe("fluxo completo da API", () => {
     const csv = await call("/api/cases/export.csv");
     expect(csv.status).toBe(200);
     expect(csv.text).toContain("1002345-73.2024.8.26.0100");
-    expect(csv.headers.get("content-disposition")).toContain("dozra-processos.csv");
+    expect(csv.headers.get("content-disposition")).toContain("nubima-processos.csv");
 
     const archived = await call(`/api/cases/${savedCase.id}`,
       jsonInit({ archived: true }, "PATCH"));
@@ -145,7 +145,7 @@ describe("fluxo completo da API", () => {
 
   it("autorização por dono e erros claros sem provedor/SMTP", async () => {
     const other = await call("/api/auth/register", jsonInit({
-      name: "Outro Exemplo", email: "outro@dozra.example.com", password: "senha-forte-456",
+      name: "Outro Exemplo", email: "outro@nubima.example.com", password: "senha-forte-456",
     }), false);
     expect(other.status).toBe(201);
     const otherCookie = (other.headers.get("set-cookie") ?? "").split(";")[0] as string;
@@ -161,7 +161,7 @@ describe("fluxo completo da API", () => {
     expect(checkout.status).toBe(503);
     expect(checkout.body["error"]).toBe("provider-not-configured");
 
-    const forgot = await call("/api/auth/forgot", jsonInit({ email: "teste@dozra.example.com" }));
+    const forgot = await call("/api/auth/forgot", jsonInit({ email: "teste@nubima.example.com" }));
     expect(forgot.status).toBe(503);
     expect(forgot.body["error"]).toBe("smtp-not-configured");
   });

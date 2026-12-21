@@ -17,7 +17,7 @@ test("fluxo completo: cadastro, escritório, consulta, capa, alerta, plano", asy
 
   await page.getByRole("button", { name: "Consultar o primeiro processo" }).click();
   await page.getByLabel("Nome").fill("Advogada Exemplo");
-  await page.getByLabel("E-mail").fill("e2e@dozra.example.com");
+  await page.getByLabel("E-mail").fill("e2e@nubima.example.com");
   await page.getByLabel("Senha").fill("senha-forte-123");
   await page.getByRole("button", { name: "Criar conta" }).click();
 
@@ -98,7 +98,7 @@ test("fluxo completo: cadastro, escritório, consulta, capa, alerta, plano", asy
   const csvDownload = page.waitForEvent("download");
   await page.getByRole("menuitem", { name: "Exportar processos em CSV" }).click();
   const csv = await csvDownload;
-  expect(csv.suggestedFilename()).toBe("dozra-processos.csv");
+  expect(csv.suggestedFilename()).toBe("nubima-processos.csv");
 
   await page.getByRole("button", { name: "Plano" }).first().click();
   await expect(page.getByText(/pagamento ainda não está configurado/i)).toBeVisible();

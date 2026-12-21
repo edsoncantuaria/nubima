@@ -1,9 +1,9 @@
 {
-  "name": "dozra",
-  "version": "1.0.0",
+  "name": "nubima",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Dozra — case lookup on DataJud/CNJ with cover sheet, docket tracking and new-movement alerts.",
+  "description": "Nubima — DataJud/CNJ procedural lookup with office docket, client link, deadlines and movement alerts.",
   "engines": {
     "node": ">=24.11"
   },
@@ -17,16 +17,19 @@
     "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "@fontsource-variable/noto-sans": "^5.3.1",
+    "@fontsource-variable/noto-sans-mono": "^5.3.1",
+    "@fontsource-variable/noto-serif": "^5.3.1",
     "@hono/node-server": "^1.19.0",
     "hono": "^4.9.0",
-    "morphicons": "2.0.2",
+    "lucide-react": "^1.94.0",
     "nodemailer": "^7.0.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "tsx": "^4.20.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.11.2",
     "@eslint/js": "^9.32.0",
     "@playwright/test": "^1.54.0",
     "@types/node": "^24.0.0",

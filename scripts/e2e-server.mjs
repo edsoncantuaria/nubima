@@ -10,7 +10,7 @@ const app = spawn("node", ["--import", "tsx", "server/index.ts"], {
   env: {
     ...process.env,
     PORT: String(port),
-    DOZRA_DB: process.env.DOZRA_DB ?? "/tmp/dozra-e2e.db",
+    NUBIMA_DB: process.env.DOZRA_DB ?? "/tmp/nubima-e2e.db",
     DATAJUD_API_KEY: "test-key",
     DATAJUD_BASE_URL: `http://127.0.0.1:${mockPort}`,
     APP_URL: `http://127.0.0.1:${port}`,

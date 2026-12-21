@@ -1,24 +1,45 @@
 {
-  "nome": "Dozra",
-  "slug": "dozra",
-  "descricao": "Consulta processual no DataJud/CNJ pelo número único, com capa dos autos guardada na estante, folha de andamento e alerta de movimentação nova.",
+  "nome": "Nubima",
+  "slug": "nubima",
+  "ex_nome": "Dozra",
+  "descricao": "Consulta e acompanhamento processual na base pública DataJud/CNJ pelo número único, com pauta de prazos do escritório, vínculo de clientes, folha de andamento em linha do tempo e alertas de movimentação nova.",
   "paleta": [
-    "#5C2410 campo couro/ferrugem (landing e estante do app)",
-    "#3E170A campo couro profundo",
-    "#F5EFE3 papel da capa",
-    "#EDE9E4 app fundo neutro quente",
-    "#FAF8F5 superfície",
-    "#1D1712 tinta",
-    "#A63D14 ferrugem ação",
-    "#8C2F0E lacre",
-    "#4A5D23 ok oliva",
-    "#7A4A12 aviso ocre escuro",
-    "#7E1B2E erro lacre vinho"
+    "#E7EAEE fundo cinza-azulado frio no trabalho e na landing",
+    "#FBFCFD superfície de folha processual",
+    "#1C2B3A sidebar azul-tinta profundo restrita à navegação",
+    "#17212B tinta principal",
+    "#465462 tinta secundária",
+    "#8A6508 latão escuro contido em ação primária (texto branco AA 5.32:1), foco e prazo do dia",
+    "#755406 latão escuro hover e links em superfície clara (AA 6.75:1)",
+    "#166534 verde semântico (movimentação lida, prazo concluído, pagamento quitado)",
+    "#854D0E âmbar semântico (movimentação nova, alerta pendente, pagamento parcial)",
+    "#991B1B vermelho semântico (prazo vencido, erro, cobrança cancelada)",
+    "#1E40AF azul semântico (tribunal derivado J.TR e informação)"
   ],
-  "fontes": ["Source Sans 3 Variable"],
-  "forma": "capa de autos com lombada costurada e lacre circular, folha de andamento com carimbo de data, raio 6-8 sem pílula decorativa",
-  "navegacao": "na landing, tirar o volume da estante de couro e folhear capa, andamento e alerta; no app, estante de autos à esquerda que vira barra inferior no celular",
-  "anti_padrao": ["hero em 2 colunas", "grade de cards iguais", "sidebar padrão neutra", "pastel dominante", "Inter como fonte principal", "trio clonado"],
-  "campo": "couro/ferrugem profundo #5C2410 dominante na landing e na estante, capa em papel #F5EFE3 e app neutro quente #EDE9E4 com ferrugem contida",
-  "layout": "Forma: capa de autos com lombada costurada e lacre circular sobre estante de couro; Navegação: folhear capa/andamento/alerta na landing, estante à esquerda/barra inferior no app; Anti-padrão: hero 2 colunas, cards iguais, sidebar neutra, pastel, Inter; Campo: couro #5C2410 com papel #F5EFE3 e ferrugem #A63D14; consulta processual DataJud/CNJ em React + Hono; animação-assinatura: o lacre assenta girando na capa, reduced-motion troca direto"
+  "fontes": [
+    "Noto Serif Variable (500/600 — títulos editoriais e cabeçalho da capa processual, @fontsource-variable/noto-serif)",
+    "Noto Sans Variable (400/500/600 — interface, pauta e controles, @fontsource-variable/noto-sans)",
+    "Noto Sans Mono Variable (400/500/600 — tabular para número CNJ, J.TR, prazos e valores, @fontsource-variable/noto-sans-mono)"
+  ],
+  "icone": "Scale (lucide-react) em selo quadrado azul-tinta #1C2B3A (raio 5px) com filete superior latão #E5C158",
+  "fingerprint": {
+    "layout_composicao": "Pauta do dia em painel bipartido mestre-detalhe: lista recolhível de processos acompanhados à esquerda (cliente com foto, CNJ tabular, tribunal, prazo próximo, movimentação nova) + detalhe à direita com capa enxuta, prazos do processo e folha de andamento em linha do tempo vertical; exceções acionáveis no topo só quando há alerta novo ou prazo vencendo. Landing assimétrica com protagonista único = bancada real interativa da pauta e validação CNJ mod-97 ao vivo (sem foto competindo).",
+    "tipografia": "Noto Serif Variable 500/600 (títulos e capa) + Noto Sans Variable 400/500/600 (interface) + Noto Sans Mono Variable 400/500/600 tabular (número CNJ 20 dígitos, J.TR, datas e valores BRL), embutidas via @fontsource-variable sem CDN, peso máximo 600.",
+    "cor_campo": "Cinza-azulado frio #E7EAEE no trabalho e na landing, superfície #FBFCFD, tinta #17212B, sidebar azul-tinta profundo #1C2B3A só na navegação, acento latão escuro contido #8A6508/#755406 com texto branco (AA >= 5.32:1); verde só lido/concluído/pago, âmbar alerta novo/parcial, vermelho vencido/erro/cancelado, azul tribunal/info.",
+    "forma": "Folha processual reta com filete superior de latão 2px, linha do tempo vertical de andamentos com marcos quadrados de 4px ligados por fio contínuo, selos retangulares de tribunal em mono, raio máximo 6px sem sombra decorativa, sem pílula, sem lacre/lombada.",
+    "navegacao": "Sidebar esquerda azul-tinta #1C2B3A colapsável para coluna só-ícones (60px, tooltip próprio, aria-label, estado persistido) + recolhimento opcional da lista mestre de processos; 6 destinos sem numeração/contador (Pauta, Processos, Clientes, Prazos, Cobrança, Escritório) e barra inferior fixa no celular 390px.",
+    "movimento": "Marco de andamento assenta na linha do tempo vertical (translateY + opacity) com pulso contido no nó ao registrar movimentação nova ou converter andamento em prazo; reversível na prova interativa da landing e estado final imediato sob prefers-reduced-motion."
+  },
+  "forma": "folha processual reta com filete superior latão 2px, linha do tempo vertical com marcos retos, raio máximo 6px sem sombra decorativa",
+  "navegacao": "sidebar azul-tinta #1C2B3A colapsável para coluna só-ícones no desktop (Pauta, Processos, Clientes, Prazos, Cobrança, Escritório, sem contadores) e barra inferior fixa no celular",
+  "anti_padrao": [
+    "campo couro/ferrugem saturado na tela inteira",
+    "lacre circular giratório e lombada costurada",
+    "foto empilhada competindo com prova de interface",
+    "branco puro + Inter + CTA preto",
+    "cards SaaS com sombra difusa ou gradiente",
+    "select/date/checkbox/details/title nativos do navegador"
+  ],
+  "campo": "cinza-azulado frio #E7EAEE com superfície #FBFCFD, navegação contida em azul-tinta #1C2B3A e ação em latão escuro #8A6508",
+  "layout": "Pauta de prazos e processos do escritório em painel bipartido mestre-detalhe com capa enxuta e linha do tempo vertical de andamentos; landing com protagonista único na bancada interativa CNJ mod-97 ao vivo"
 }

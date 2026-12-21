@@ -6,7 +6,7 @@ COPY . .
 RUN npm install --no-save vite @vitejs/plugin-react typescript @types/react @types/react-dom \
   && npx vite build \
   && npm prune --omit=dev
-ENV PORT=8787 DOZRA_DB=/app/data/dozra.db
+ENV PORT=8787 NUBIMA_DB=/app/data/nubima.db
 VOLUME ["/app/data"]
 EXPOSE 8787
 CMD ["npx", "tsx", "server/index.ts"]
