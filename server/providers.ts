@@ -20,10 +20,10 @@ async function sendMail(to: string, subject: string, text: string): Promise<void
 export async function sendResetEmail(email: string, link: string): Promise<void> {
   await sendMail(
     email,
-    "Dozra — redefinir senha / reset password / restablecer contraseña",
-    `Abra o link para definir uma nova senha (válido por 1 hora):\n${link}\n\n` +
-      `Open the link to set a new password (valid for 1 hour):\n${link}\n\n` +
-      `Abre el enlace para definir una nueva contraseña (válido por 1 hora):\n${link}`,
+    "Nubima — redefinir senha / reset password / restablecer contraseña",
+    `Link para definir nova senha no Nubima (válido por 1 hora):\n${link}\n\n` +
+      `Link to set a new password on Nubima (valid for 1 hour):\n${link}\n\n` +
+      `Enlace para definir una nueva contraseña en Nubima (válido por 1 hora):\n${link}`,
   );
 }
 
@@ -31,10 +31,11 @@ export async function sendMovementAlert(email: string, numeroFormatado: string, 
   const appUrl = process.env.APP_URL ?? "http://localhost:8787";
   await sendMail(
     email,
-    `Dozra — movimentação nova no processo ${numeroFormatado}`,
-    `O processo ${numeroFormatado} teve uma movimentação nova: ${movementName}.\n` +
-      `Abra os autos no Dozra para ver a capa atualizada: ${appUrl}\n\n` +
-      `Case ${numeroFormatado} has a new movement: ${movementName}. Open Dozra to see the updated cover: ${appUrl}`,
+    `Nubima — movimentação nova no processo ${numeroFormatado}`,
+    `O processo ${numeroFormatado} registrou movimentação nova: ${movementName}.\n` +
+      `Consulte a pauta atualizada no Nubima: ${appUrl}\n\n` +
+      `Case ${numeroFormatado} recorded a new movement: ${movementName}. Check the updated docket on Nubima: ${appUrl}\n\n` +
+      `El proceso ${numeroFormatado} registró una actuación nueva: ${movementName}. Consulte la pauta actualizada en Nubima: ${appUrl}`,
   );
 }
 
@@ -82,6 +83,7 @@ export async function createStripeCheckout(input: CheckoutInput): Promise<Checko
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) throw new Error("provider-not-configured");
   const appUrl = process.env.APP_URL ?? "http://localhost:8787";
+  const apiBase = (process.env.STRIPE_API_BASE ?? "https://api.stripe.com").replace(/\/$/, "");
   const form = new URLSearchParams({
     mode: "payment",
     success_url: `${appUrl}/?billing=ok`,
@@ -91,7 +93,7 @@ export async function createStripeCheckout(input: CheckoutInput): Promise<Checko
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "brl",
     "line_items[0][price_data][unit_amount]": String(input.amountCents),
-    "line_items[0][price_data][product_data][name]": `Dozra ${input.planName}`,
+    "line_items[0][price_data][product_data][name]": `Nubima ${input.planName}`,
     "payment_method_types[0]": "card",
   });
   if (input.installments > 1) {
@@ -100,7 +102,7 @@ export async function createStripeCheckout(input: CheckoutInput): Promise<Checko
     form.set("payment_method_options[card][installments][plan][interval]", "month");
     form.set("payment_method_options[card][installments][plan][type]", "fixed_count");
   }
-  const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+  const res = await fetch(`${apiBase}/v1/checkout/sessions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
     body: form.toString(),
@@ -114,11 +116,12 @@ export async function createMercadoPagoCheckout(input: CheckoutInput): Promise<C
   const token = process.env.MERCADO_PAGO_ACCESS_TOKEN;
   if (!token) throw new Error("provider-not-configured");
   const appUrl = process.env.APP_URL ?? "http://localhost:8787";
-  const res = await fetch("https://api.mercadopago.com/checkout/preferences", {
+  const apiBase = (process.env.MERCADO_PAGO_API_BASE ?? "https://api.mercadopago.com").replace(/\/$/, "");
+  const res = await fetch(`${apiBase}/checkout/preferences`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      items: [{ title: `Dozra ${input.planName}`, quantity: 1, currency_id: "BRL", unit_price: input.amountCents / 100 }],
+      items: [{ title: `Nubima ${input.planName}`, quantity: 1, currency_id: "BRL", unit_price: input.amountCents / 100 }],
       payer: { email: input.email },
       external_reference: input.reference,
       payment_methods: { installments: input.installments },
@@ -135,7 +138,8 @@ export async function createMercadoPagoCheckout(input: CheckoutInput): Promise<C
 export async function fetchMercadoPagoPayment(id: string): Promise<{ status: string; externalReference: string; amountCents: number }> {
   const token = process.env.MERCADO_PAGO_ACCESS_TOKEN;
   if (!token) throw new Error("provider-not-configured");
-  const res = await fetch(`https://api.mercadopago.com/v1/payments/${encodeURIComponent(id)}`, {
+  const apiBase = (process.env.MERCADO_PAGO_API_BASE ?? "https://api.mercadopago.com").replace(/\/$/, "");
+  const res = await fetch(`${apiBase}/v1/payments/${encodeURIComponent(id)}`, {
     headers: { Authorization: `Bearer ${token}` },
   });
   const data = (await res.json()) as { status?: string; external_reference?: string; transaction_amount?: number };
