@@ -7,5 +7,5 @@ app.get("*", serveStatic({ path: "./dist/index.html" }));
 
 const port = Number(process.env.PORT ?? 8787);
 serve({ fetch: app.fetch, port }, (info) => {
-  process.stdout.write(`dozra listening on ${info.port}\n`);
+  process.stdout.write(`nubima listening on ${info.port}\n`);
 });

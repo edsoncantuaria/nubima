@@ -2,6 +2,8 @@ node_modules/
 dist/
 data/
 capturas/
+capturas-antes/
+capturas-depois/
 test-results/
 playwright-report/
 .env

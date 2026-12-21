@@ -1,4 +1,4 @@
-// Shared domain logic: CNJ number, tribunal derivation, plans, types.
+// Shared domain logic: CNJ unified number (mod 97), J.TR tribunal derivation, plans, deadlines, formatting.
 
 export interface Movement {
   code: number | null;
@@ -83,6 +83,22 @@ export function parseCnj(value: string): CnjParts | null {
 
 export function isValidCnj(value: string): boolean {
   return parseCnj(value) !== null;
+}
+
+/** Diagnose CNJ input without losing typed digits: returns null if valid, or reason code. */
+export function diagnoseCnj(value: string): null | "incomplete" | "check-digit" | "tribunal" {
+  const digits = onlyDigits(value);
+  if (digits.length < 20) return "incomplete";
+  const seq = digits.slice(0, 7);
+  const check = digits.slice(7, 9);
+  const year = digits.slice(9, 13);
+  const segment = digits.slice(13, 14);
+  const tribunalCode = digits.slice(14, 16);
+  const origin = digits.slice(16, 20);
+  const expected = cnjCheckDigit(`${seq}${year}${segment}${tribunalCode}${origin}`);
+  if (expected !== check) return "check-digit";
+  if (!tribunalFor(segment, tribunalCode)) return "tribunal";
+  return null;
 }
 
 const TJ: Record<string, [string, string]> = {
@@ -189,6 +205,30 @@ export function planById(id: string): Plan {
 }
 
 export const TAGS = ["urgente", "prazo", "aguardando", "cliente", "revisar"] as const;
+export const DEADLINE_KINDS = ["prazo", "audiencia", "diligencia", "interno"] as const;
+export type DeadlineKind = (typeof DEADLINE_KINDS)[number];
+export type DeadlineStatus = "open" | "done" | "canceled";
+
+export function isValidYmd(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [y, m, d] = value.split("-").map(Number) as [number, number, number];
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
+export function todayYmd(now: Date = new Date()): string {
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+export function addDaysYmd(baseYmd: string, days: number): string {
+  if (!isValidYmd(baseYmd)) return todayYmd();
+  const [y, m, d] = baseYmd.split("-").map(Number) as [number, number, number];
+  const dt = new Date(Date.UTC(y, m - 1, d + days));
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+}
 
 export function movementKey(m: Movement): string {
   return `${m.code ?? ""}|${m.at}|${m.name}`;
@@ -208,7 +248,9 @@ export function money(cents: number, locale: string): string {
 }
 
 export function parseMoneyInput(value: string): number | null {
-  const clean = value.replace(/[^\d.,]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");
+  const trimmed = value.trim();
+  if (!trimmed || !/\d/.test(trimmed)) return null;
+  const clean = trimmed.replace(/[^\d.,-]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");
   const n = Number(clean);
   if (!Number.isFinite(n) || n <= 0) return null;
   return Math.round(n * 100);
