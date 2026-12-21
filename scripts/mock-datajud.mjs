@@ -1,4 +1,4 @@
-// Local DataJud double for tests and screenshots. Never used in production:
+// Local DataJud (and Stripe Checkout) double for tests and screenshots. Never used in production:
 // the app only reaches it when DATAJUD_BASE_URL points here (tests set that).
 import { createServer } from "node:http";
 
@@ -59,6 +59,17 @@ export function startMockDataJud(port) {
       res.writeHead(status, { "Content-Type": "application/json" });
       res.end(JSON.stringify(body));
     };
+    if (req.method === "POST" && req.url === "/v1/checkout/sessions") {
+      // Stripe Checkout double: returns a session pointing back to the app billing page.
+      let form = "";
+      req.on("data", (chunk) => { form += chunk; });
+      req.on("end", () => {
+        const success = new URLSearchParams(form).get("success_url") ?? "";
+        const origin = success.split("/?")[0];
+        send(200, { id: `cs_test_${Date.now()}`, url: `${origin}/?billing=ok#billing` });
+      });
+      return;
+    }
     if (req.headers.authorization !== "APIKey test-key") {
       send(401, { error: "unauthorized" });
       return;

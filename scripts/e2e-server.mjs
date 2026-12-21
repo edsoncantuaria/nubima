@@ -10,9 +10,12 @@ const app = spawn("node", ["--import", "tsx", "server/index.ts"], {
   env: {
     ...process.env,
     PORT: String(port),
-    NUBIMA_DB: process.env.DOZRA_DB ?? "/tmp/nubima-e2e.db",
+    NUBIMA_DB: process.env.NUBIMA_DB ?? "/tmp/nubima-e2e.db",
     DATAJUD_API_KEY: "test-key",
     DATAJUD_BASE_URL: `http://127.0.0.1:${mockPort}`,
+    STRIPE_SECRET_KEY: "sk_test_e2e",
+    STRIPE_WEBHOOK_SECRET: "whsec_e2e",
+    STRIPE_API_BASE: `http://127.0.0.1:${mockPort}`,
     APP_URL: `http://127.0.0.1:${port}`,
   },
   stdio: "inherit",
