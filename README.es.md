@@ -1,52 +1,58 @@
-# Dozra
+# Nubima
 
-Consulta procesal en la base pública DataJud/CNJ: consulta por el número único CNJ, carátula del expediente (clase, asunto, órgano juzgador, partes), hoja de actuaciones con sello de fecha, estante de procesos seguidos y correo cuando aparece un movimiento nuevo.
+Agenda de procesos y plazos del despacho sobre la base pública DataJud/CNJ de Brasil: consulta por número único, carátula y trámites, vínculo con el cliente del despacho, plazos creados a partir de un movimiento nuevo, alertas, cobro y exportaciones.
 
-![Landing de Dozra](docs/assets/landing-1440.png)
-![Carátula del proceso](docs/assets/capa-1440.png)
-![Estante de expedientes](docs/assets/estante-1440.png)
-<img src="docs/assets/capa-390.png" width="300" alt="Carátula en el móvil" />
+![Landing con ejemplo interactivo](docs/assets/landing-prova-1440.png)
+![Agenda: procesos seguidos y detalle](docs/assets/sistema-1440.png)
+![Línea de tiempo de los trámites](docs/assets/andamento-1440.png)
+<img src="docs/assets/detalhe-390.png" width="260" alt="Detalle del proceso en el móvil" />
 
 ## Qué hace
 
-- Consulta real a DataJud por número CNJ: dígito de control (módulo 97) verificado, tribunal derivado del segmento J.TR (TJ*, TRF1–6, TRT1–24, TST, STJ, STF, TSE/TRE, STM/TJM), `POST api_publica_<alias>/_search` con `Authorization: APIKey`. Sin `DATAJUD_API_KEY`, la app lo avisa con claridad y no muestra datos inventados. El proceso bajo sigilo (`nivelSigilo`) muestra solo lo que el tribunal publicó.
-- Estante de procesos seguidos: tabla densa, búsqueda, etiquetas propias, notas internas, archivar/quitar (modal propio), actualizar uno o todos, detección de movimiento nuevo, alerta por correo vía SMTP (sin SMTP la alerta queda visiblemente pendiente — nada fingido), exportación CSV e informe imprimible.
-- Cuenta y despacho: registro/login/logout, sesión en cookie HttpOnly, contraseña con scrypt, recuperación por correo SMTP (el token nunca aparece en pantalla ni en logs), rate limit, autorización por dueño, logo del despacho con validación por magic bytes, vista previa/cambio/remoción.
-- Cobro: planes con límite de procesos, checkout Mercado Pago o Stripe por entorno, 1–12 cuotas, pago parcial (pago una parte ahora y el resto después), webhooks con firma verificada, historial/recibos. Sin proveedor configurado, el checkout falla con error claro.
-- Interfaz en pt-BR, inglés y español, copy neutra, sin primera persona. Cero UI nativa: selector, modal, toast, botón de archivo y popover ⓘ propios.
+- **Consulta**: número CNJ con dígito verificador (módulo 97) y tribunal derivado del segmento J.TR, validados antes de cualquier llamada. Lo escrito no se pierde ante un error. La carátula muestra clase, asuntos, órgano judicial, partes, sigilo y trámites. Un proceso con sigilo muestra solo lo que el tribunal publicó.
+- **Agenda**: procesos a la izquierda (cliente con foto, CNJ, tribunal, último movimiento, próximo plazo), detalle a la derecha (carátula compacta, plazos del proceso, línea de tiempo vertical). Búsqueda y filtros por cliente, tribunal, etiqueta y situación; archivar, reactivar, quitar seguimiento (con confirmación).
+- **Clientes**: registro con foto (validada por magic bytes), contacto, documento y observaciones; cada proceso se vincula a un cliente, visible en la agenda, el detalle, el CSV y el informe.
+- **Plazos**: crear (manual, desde un alerta o un movimiento), reprogramar, concluir, cancelar (reversible), reabrir, eliminar. Calendario propio; fecha pasada bloqueada.
+- **Alertas**: actualizar uno o todos detecta movimientos nuevos. El correo sale por SMTP si está configurado; sin SMTP el alerta queda pendiente y visible, nunca simulado. Un alerta puede resolverse, reabrirse o convertirse en plazo.
+- **Cobro**: los planes limitan los procesos seguidos (bloqueo con camino de mejora). Checkout Mercado Pago o Stripe por entorno, 1-12 cuotas, pago parcial, webhooks firmados e idempotentes, recibo de la parte pagada con el saldo abierto, cancelación de un cobro pendiente o parcial conservando lo pagado y los recibos.
+- **Exportaciones**: CSV de procesos, informe imprimible y copia JSON completa (clientes, procesos, plazos, alertas, cobro).
+- **Cuenta**: registro/acceso, cookie HttpOnly (Secure en HTTPS), scrypt, recuperación por SMTP, límite de intentos, aislamiento por titular, logo del despacho.
+- pt-BR, inglés y español (selector por bandera), texto neutro, sin interfaz nativa del navegador (combobox, calendario, modal, menú, toast, tooltip y botón de archivo propios).
 
-## Stack
+## Límites declarados
 
-React + Vite + TypeScript, Hono en Node, SQLite vía `node:sqlite`. Un proceso sirve la API y el frontend compilado.
+- DataJud exige una clave gratuita (`DATAJUD_API_KEY`). Sin ella la consulta falla con un aviso visible y **no se inventa ningún dato**.
+- Solo aparece lo que devuelve la base pública; el sigilo sigue a la fuente.
+- El alerta por correo depende de SMTP. El pago depende de las claves del proveedor.
 
-## Cómo correrlo
+## Ejecutar
 
 ```bash
 npm ci
-cp .env.example .env   # completa DATAJUD_API_KEY (gratis en datajud-wiki.cnj.jus.br), SMTP y pago
+cp .env.example .env   # DATAJUD_API_KEY, SMTP_*, STRIPE_* / MERCADO_PAGO_*
 npm run build
 npm start              # http://localhost:8787
 ```
 
-Desarrollo: `npm run dev` (Vite en 5173, proxy de `/api` a 8787) y `npm start` en otra terminal.
+Desarrollo: `npm run dev` (Vite) más `npm start`.
 
-## Configuración
+## Entorno
 
-Mira `.env.example` — solo nombres. `DATAJUD_API_KEY` es obligatoria para consultar; `DATAJUD_BASE_URL` cambia el host de la API. `SMTP_*` activa recuperación y alerta por correo. `STRIPE_*` / `MERCADO_PAGO_*` activan checkout y webhooks (`/api/webhooks/stripe`, `/api/webhooks/mercadopago`). `APP_URL` es la URL pública usada en correos y retornos de pago.
+Solo nombres, ver `.env.example`: `PORT`, `APP_URL`, `NUBIMA_DB` (`DOZRA_DB` sigue aceptada), `DATAJUD_API_KEY`, `DATAJUD_BASE_URL`, `SMTP_HOST/PORT/USER/PASS/FROM`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `MERCADO_PAGO_ACCESS_TOKEN`, `MERCADO_PAGO_WEBHOOK_SECRET`. Webhooks: `/api/webhooks/stripe`, `/api/webhooks/mercadopago`. El doble de DataJud en `scripts/mock-datajud.mjs` solo corre en pruebas y capturas, nunca por defecto.
 
-## Pruebas
+Producción: HTTPS tras un proxy (la cookie recibe `Secure`), volumen persistente para `data/` (Dockerfile y compose incluidos), claves solo por entorno.
+
+## Validación
 
 ```bash
-npm run check       # typecheck + lint
-npm test            # Vitest unitario + API (doble local de DataJud)
-npm run test:e2e    # Playwright flujo completo, anchos 390/768/1366/1440
-npm run screenshots # regenera capturas/ y docs/assets
+npm run check       # tsc + eslint
+npm test            # Vitest: núcleo (CNJ módulo 97) + API + dominio
+npm run test:e2e    # Playwright: recorrido completo con datos creados, axe, 390 px
+npm run screenshots # regenera docs/assets
 ```
 
-Todo corre desde un clon limpio, sin secretos y sin red externa: las pruebas usan un doble local de DataJud (`scripts/mock-datajud.mjs`).
+Todo corre en un clon limpio, sin secretos ni red (dobles locales de DataJud y Stripe).
 
-## Deploy
+## Créditos
 
-Cualquier host Node 24: `npm ci && npm run build && npm start` detrás de HTTPS, con el entorno anterior y volumen persistente para `data/`. `Dockerfile` y `docker-compose.yml` incluidos.
-
-Licencia: MIT. Decisiones en `docs/decisions.md`.
+Iconos: lucide-react (ISC). Banderas: flag-icons (MIT). Fuentes embebidas de @fontsource-variable: Noto Serif, Noto Sans, Noto Sans Mono (SIL OFL). No se usa ninguna foto de banco de imágenes. Ver `docs/decisions.md`. Licencia: MIT.
