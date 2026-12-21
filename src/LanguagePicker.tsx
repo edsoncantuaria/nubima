@@ -1,59 +1,42 @@
-import { useEffect, useRef, useState } from "react";
-import { StateChevron } from "./components";
+import { useRef, useState } from "react";
+import { Check } from "lucide-react";
+import { Chevron } from "./ui/Inputs";
+import { Popover } from "./ui/Popover";
+import { LANGS, useI18n } from "./i18n";
 import brFlag from "./assets/flags/br.svg";
 import usFlag from "./assets/flags/us.svg";
 import esFlag from "./assets/flags/es.svg";
 
-// Bandeiras flag-icons 4x3 (lipis, MIT) embutidas no repo: pt-BR=Brasil, EN=EUA, ES=Espanha.
+// Bandeiras flag-icons 4x3 (lipis, MIT) embutidas: pt-BR = Brasil, EN = EUA, ES = Espanha.
 const FLAGS: Record<string, string> = { PT: brFlag, EN: usFlag, ES: esFlag };
 
-export interface LanguageOption { value: string; code: string; name: string }
-
-export function LanguagePicker({ label, value, options, onChange, align = "end" }: {
-  label: string; value: string; options: LanguageOption[];
-  onChange: (value: string) => void; align?: "start" | "end";
-}) {
+export function LanguagePicker({ compact = false }: { compact?: boolean }) {
+  const { lang, setLang, t } = useI18n();
+  const anchor = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const current = options.find((o) => o.value === value) ?? { value, code: "PT", name: value };
-  useEffect(() => {
-    if (!open) return;
-    const onDoc = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    document.addEventListener("mousedown", onDoc);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDoc);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
+  const current = LANGS.find((l) => l.id === lang) ?? LANGS[0]!;
   return (
-    <div className={align === "start" ? "lang-picker lang-picker-start" : "lang-picker"} ref={ref}>
-      <button type="button" className="lang-btn" aria-haspopup="listbox" aria-expanded={open}
-        aria-label={`${label}: ${current.name}`}
-        onClick={() => setOpen((v) => !v)}>
-        <img className="lang-flag" src={FLAGS[current.code]} alt="" width={20} height={15} />
-        <span className="lang-code">{current.code}</span>
-        <StateChevron open={open} />
+    <div className="lang" ref={anchor}>
+      <button type="button" className="btn btn-ghost lang-btn" aria-haspopup="listbox" aria-expanded={open}
+        aria-label={`${t("language")}: ${current.name}`} onClick={() => setOpen((v) => !v)}>
+        <img className="lang-flag" src={FLAGS[current.code]} alt="" width={22} height={16} />
+        {!compact && <span className="lang-code">{current.code}</span>}
+        {!compact && <Chevron open={open} />}
       </button>
-      {open && (
-        <ul className="lang-list" role="listbox" aria-label={label}>
-          {options.map((option) => (
-            <li key={option.value}>
-              <button type="button" role="option" aria-selected={option.value === value}
-                aria-label={option.name}
-                className={option.value === value ? "lang-option is-active" : "lang-option"}
-                onClick={() => { onChange(option.value); setOpen(false); }}>
-                <img className="lang-flag" src={FLAGS[option.code]} alt="" width={20} height={15} />
-                <span className="lang-code">{option.code}</span>
-                <span className="lang-check" aria-hidden="true">{option.value === value ? "✓" : ""}</span>
-              </button>
+      <Popover anchor={anchor} open={open} onClose={() => setOpen(false)}>
+        <ul className="listbox" role="listbox" aria-label={t("language")}>
+          {LANGS.map((l) => (
+            <li key={l.id} role="option" aria-selected={l.id === lang} tabIndex={0} aria-label={l.name}
+              className={l.id === lang ? "option is-selected" : "option"}
+              onClick={() => { setLang(l.id); setOpen(false); }}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setLang(l.id); setOpen(false); } }}>
+              <img className="lang-flag" src={FLAGS[l.code]} alt="" width={22} height={16} />
+              <span className="lang-code">{l.code}</span>
+              {l.id === lang && <Check size={16} aria-hidden="true" />}
             </li>
           ))}
         </ul>
-      )}
+      </Popover>
     </div>
   );
 }
