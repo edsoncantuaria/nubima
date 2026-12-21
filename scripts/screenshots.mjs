@@ -78,7 +78,7 @@ try {
   const mk = async (name, contact, color) => (await (await page.request.post(`${base}/api/clients`, { multipart: {
     name, contact, document: "", notes: "",
     ...(color ? { photo: { name: "f.png", mimeType: "image/png", buffer: png(120, 120, color) } } : {}) } })).json()).client;
-  const marina = await mk("Marina Duarte Exemplo", "marina@exemplo.test", [132, 148, 164]);
+  const marina = await mk("Marina Duarte Exemplo", "marina@exemplo.test", null);
   const horizonte = await mk("Paulo Andrade Exemplo", "(21) 90000-0000", null);
   await api("/api/cases/search", { numero: "10023457320248260100" });
   const c1 = (await (await api("/api/cases", { numero: "10023457320248260100", clientId: marina.id })).json()).case;

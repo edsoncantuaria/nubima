@@ -43,6 +43,7 @@ test("jornada completa do escritório: cliente, consulta, prazo, cobrança, expo
     await expect(page.getByRole("button", { name: "Consultar processo" })).toBeDisabled();
     await proofCnj.fill(CNJ);
     await expect(page.getByText(/Dígito verificador confere/)).toBeVisible();
+    await expect(page.locator(".proof-steps li")).toHaveText(["Número CNJ", "Capa", "Acompanhar", "Movimentação", "Prazo"]);
     await page.getByRole("button", { name: "Consultar processo" }).click();
     await page.getByRole("button", { name: "Acompanhar processo" }).click();
     await page.getByRole("button", { name: "Simular movimentação nova" }).click();
@@ -105,6 +106,24 @@ test("jornada completa do escritório: cliente, consulta, prazo, cobrança, expo
     await expect(page.getByRole("heading", { level: 2, name: CNJ })).toBeVisible();
     await expect(page.locator(".case-item").first()).toContainText("Marina Duarte Exemplo");
     await expect(page.locator("ol.movement-timeline")).toBeVisible();
+    await expect(page.locator(".case-item .avatar img").first()).toBeVisible();
+
+    // filtros em gaveta, chip removível e lista recolhível pelo cabeçalho
+    await expect(page.getByRole("combobox", { name: "Tribunal" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Filtros", exact: true }).click();
+    await choose(page, "Situação", "Arquivados");
+    await page.getByRole("dialog").getByRole("button", { name: "Ver resultados (0)" }).click();
+    await page.getByRole("button", { name: "Remover filtro Situação: Arquivados" }).click();
+    await expect(page.locator(".case-item")).toHaveCount(1);
+    await page.getByRole("button", { name: "Filtros", exact: true }).click();
+    await choose(page, "Tribunal", "TJSP");
+    await page.getByRole("dialog").getByRole("button", { name: "Limpar tudo" }).click();
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".filter-chip")).toHaveCount(0);
+    await page.getByRole("button", { name: "Recolher lista" }).click();
+    await expect(page.locator(".case-item")).toBeHidden();
+    await page.getByRole("button", { name: "Expandir lista" }).click();
+    await expect(page.locator(".case-item")).toBeVisible();
     await axeSerious(page, "pauta");
   });
 

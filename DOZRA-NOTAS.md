@@ -108,7 +108,15 @@ Autor Edson Cantuaria A. Neto, em português. Detalhes no `git log` da branch. O
 ## 13. Ressalvas / pendências
 
 - Sem desfazer para "remover acompanhamento" e "remover cliente" (apenas confirmação com texto das consequências); arquivar e cancelar/concluir prazo têm "Desfazer".
-- Lista de filtros ocupa 4 combobox em grade 2×2 na coluna da lista; poderia ficar mais compacta.
 - Landing sem foto por decisão (prova de interface); nenhum crédito de imagem.
 - Domínio não registrado; INPI não verificado; parecer do agy é de segunda mão.
 - Deploy, SMTP real, chaves de pagamento e DataJud real seguem pendentes de OK/chave.
+
+## 14. Correção do coordenador (21/12/2026, branch `renovacao-correcao`)
+
+1. Prova da landing: numeração (e o ícone de passo concluído) removida; os cinco rótulos ficam sempre em texto, estado ativo por filete e peso. No celular a fila rola na horizontal quando não couber e acompanha o passo atual (em pt-BR a 390 px cabe inteira no primeiro passo).
+2. Filtros da Pauta: ficam visíveis a busca e o botão Filtros; os 4 combobox foram para uma gaveta; filtro fora do padrão vira chip removível, com "Limpar tudo".
+3. Recolher lista: botão no cabeçalho da coluna da lista, sem sobrepor o detalhe; recolhida, sobra só a coluna do botão. O estado recolhido agora vale apenas a partir de 960 px (antes, persistido, escondia a lista no celular).
+4. Avatar sem foto: iniciais em selo azul-tinta com filete latão. O "gradiente cinza" era a foto sintética do script de capturas; a seed de capturas agora cria os clientes sem foto (MD, PA). Com foto, a foto aparece (assertiva no e2e).
+
+QA: `npm run check` verde; `npm test` 24/24; `npm run build` verde; `npm run test:e2e` 1/1, com assertivas novas (rótulos sem número, gaveta, chips, limpar tudo, recolher/expandir, foto na lista). Capturas regeneradas em `capturas-depois/` e `docs/assets/`. Olhadas: sistema e landing (1440/390); em capturas temporárias: lista recolhida, gaveta, chips a 390 e prova a 390.

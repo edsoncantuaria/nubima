@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BellRing, CalendarClock, Check, CircleAlert } from "lucide-react";
 import { diagnoseCnj, formatCnj, onlyDigits, parseCnj, tribunalFor } from "../shared/core";
 import { addDaysYmd, formatDate, todayYmd } from "./format";
@@ -14,6 +14,13 @@ export function Proof() {
   const [numero, setNumero] = useState(EXAMPLE);
   const [stage, setStage] = useState(0);
   const [dl, setDl] = useState<DlState>("open");
+  const steps = useRef<HTMLOListElement>(null);
+  // Em telas estreitas a fila de passos rola na horizontal; o passo atual fica visível.
+  useEffect(() => {
+    const list = steps.current;
+    const current = list?.children[stage] as HTMLElement | undefined;
+    if (list && current) list.scrollLeft = current.offsetLeft - list.offsetLeft - (list.clientWidth - current.offsetWidth) / 2;
+  }, [stage]);
   const digits = onlyDigits(numero);
   const diagnosis = diagnoseCnj(numero);
   const court = useMemo(() => {
@@ -32,10 +39,10 @@ export function Proof() {
   return (
     <div className="proof" aria-label={t("landProofLabel")}>
       <p className="proof-label"><span className="proof-dot" aria-hidden="true" />{t("landProofLabel")}</p>
-      <ol className="proof-steps">
+      <ol className="proof-steps" ref={steps}>
         {STEPS.map((k, i) => (
           <li key={k} className={i === stage ? "is-current" : i < stage ? "is-past" : ""} aria-current={i === stage ? "step" : undefined}>
-            {i < stage ? <Check size={14} aria-hidden="true" /> : <span className="step-n" aria-hidden="true">{i + 1}</span>}<span className="step-l">{t(k)}</span>
+            {t(k)}
           </li>
         ))}
       </ol>

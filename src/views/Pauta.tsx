@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Bell, Download, FileJson, Gavel, PanelLeftClose, PanelLeftOpen, Plus, Printer, RefreshCw, Search, UsersRound } from "lucide-react";
+import { Bell, Download, FileJson, Gavel, PanelLeftClose, PanelLeftOpen, Plus, Printer, RefreshCw, Search, SlidersHorizontal, UsersRound, X } from "lucide-react";
 import { api, ApiError, type SavedCase } from "../api";
 import { TAGS } from "../../shared/core";
 import { Avatar, Button, IconButton } from "../ui/Inputs";
 import { Combobox } from "../ui/Combobox";
 import { Menu } from "../ui/Menu";
+import { Modal } from "../ui/Modal";
 import { useToast } from "../ui/Toast";
 import { daysUntil, formatDate, todayYmd } from "../format";
 import { errorKey, useI18n, type Key } from "../i18n";
@@ -32,6 +33,7 @@ export function Pauta() {
   const [report, setReport] = useState(false);
   const [newClient, setNewClient] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [fresh, setFresh] = useState<Record<number, number>>({});
   const seen = useRef(new Set<number>());
 
@@ -101,6 +103,14 @@ export function Pauta() {
     { value: "active", label: t("scopeActive") }, { value: "archived", label: t("scopeArchived") }, { value: "all", label: t("scopeAll") },
   ];
 
+  const filterDefs = [
+    { key: "client", label: t("filterClient"), value: clientFilter, initial: "", options: clientOptions, set: setClientFilter, searchable: true },
+    { key: "court", label: t("filterCourt"), value: court, initial: "", options: courtOptions, set: setCourt },
+    { key: "tag", label: t("filterTag"), value: tag, initial: "", options: tagOptions, set: setTag },
+    { key: "scope", label: t("filterScope"), value: scope, initial: "active", options: scopeOptions, set: (v: string) => setScope(v as Scope) },
+  ];
+  const chips = filterDefs.filter((f) => f.value !== f.initial);
+
   return (
     <section className={`pauta${selected ? " has-detail" : ""}${collapsed ? " list-collapsed" : ""}`} aria-labelledby="page-title">
       <PageHead title={t("pautaTitle")} id="page-title" actions={<>
@@ -140,18 +150,33 @@ export function Pauta() {
         <div className="pauta-body">
           <div className="pauta-list">
             <div className="filters">
-              <div className="search-box">
-                <Search size={17} aria-hidden="true" />
-                <input className="search-input" aria-label={t("searchCases")} placeholder={t("searchCases")}
-                  value={query} onChange={(e) => setQuery(e.target.value)} />
+              <div className="list-head">
+                <div className="search-box">
+                  <Search size={17} aria-hidden="true" />
+                  <input className="search-input" aria-label={t("searchCases")} placeholder={t("searchHint")}
+                    value={query} onChange={(e) => setQuery(e.target.value)} />
+                </div>
+                <Button className="filters-open" icon={<SlidersHorizontal size={16} aria-hidden="true" />}
+                  aria-haspopup="dialog" onClick={() => setFiltersOpen(true)}>{t("filters")}</Button>
+                <IconButton host={`list-toggle only-wide${collapsed ? " tip-right" : ""}`}
+                  label={collapsed ? t("listExpand") : t("listCollapse")} aria-expanded={!collapsed}
+                  icon={collapsed ? <PanelLeftOpen size={18} aria-hidden="true" /> : <PanelLeftClose size={18} aria-hidden="true" />}
+                  onClick={() => setCollapsed((v) => !v)} />
               </div>
-              <div className="filter-row">
-                <Combobox label={t("filterClient")} value={clientFilter} options={clientOptions} searchable onChange={setClientFilter} />
-                <Combobox label={t("filterCourt")} value={court} options={courtOptions} onChange={setCourt} />
-                <Combobox label={t("filterTag")} value={tag} options={tagOptions} onChange={setTag} />
-                <Combobox label={t("filterScope")} value={scope} options={scopeOptions} onChange={(v) => setScope(v as Scope)} />
-              </div>
-              {hasFilters && <button type="button" className="link" onClick={clear}>{t("clearFilters")}</button>}
+              {hasFilters && (
+                <div className="filter-chips">
+                  {chips.map((f) => {
+                    const text = `${f.label}: ${f.options.find((o) => o.value === f.value)?.label ?? f.value}`;
+                    return (
+                      <button type="button" key={f.key} className="filter-chip" aria-label={t("removeFilter", { filter: text })}
+                        onClick={() => f.set(f.initial)}>
+                        <span>{text}</span><X size={14} aria-hidden="true" />
+                      </button>
+                    );
+                  })}
+                  <button type="button" className="link" onClick={clear}>{t("clearFilters")}</button>
+                </div>
+              )}
             </div>
             <ul className="case-list" aria-label={t("listLabel")}>
               {filtered.map((c) => <CaseItem key={c.id} item={c} active={c.id === selectedId} onOpen={() => open(c.id)} />)}
@@ -159,9 +184,6 @@ export function Pauta() {
             </ul>
           </div>
           <div className="pauta-detail">
-            <IconButton host="list-toggle only-wide" label={collapsed ? t("listExpand") : t("listCollapse")}
-              icon={collapsed ? <PanelLeftOpen size={18} aria-hidden="true" /> : <PanelLeftClose size={18} aria-hidden="true" />}
-              onClick={() => setCollapsed((v) => !v)} />
             {selected
               ? <CaseDetail key={selected.id} item={selected} fresh={fresh[selected.id] ?? 0}
                   onFresh={(n) => setFresh((f) => ({ ...f, [selected.id]: n }))} onBack={() => selectCase(null)} />
@@ -171,6 +193,19 @@ export function Pauta() {
       )}
       {consult && <ConsultModal onClose={() => setConsult(false)} onTracked={(id) => { setClientFilter(""); setScope("active"); selectCase(id); }} />}
       {alertsOpen && <AlertsDrawer onClose={() => setAlertsOpen(false)} />}
+      {filtersOpen && (
+        <Modal title={t("filters")} variant="drawer" onClose={() => setFiltersOpen(false)}
+          footer={<>
+            <Button disabled={!hasFilters} onClick={clear}>{t("clearFilters")}</Button>
+            <Button variant="primary" onClick={() => setFiltersOpen(false)}>{t("showResults", { n: filtered.length })}</Button>
+          </>}>
+          <div className="filter-fields">
+            {filterDefs.map((f) => (
+              <Combobox key={f.key} label={f.label} value={f.value} options={f.options} searchable={f.searchable} onChange={f.set} />
+            ))}
+          </div>
+        </Modal>
+      )}
       {report && <ReportModal onClose={() => setReport(false)} />}
       {newClient && <ClientDrawer onClose={() => setNewClient(false)} />}
     </section>

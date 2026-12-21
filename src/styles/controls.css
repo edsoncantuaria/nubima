@@ -60,6 +60,7 @@
 .seg.is-on { background: var(--nav); color: #fff; }
 .seg:disabled { color: #8a96a3; cursor: not-allowed; }
 .avatar { display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: var(--radius-sm); background: var(--neutral-tint); color: var(--ink-2); font-weight: 600; overflow: hidden; }
+.avatar.is-initials { background: var(--nav); color: var(--brass-line); border-top: 2px solid var(--brass-line); letter-spacing: 0.02em; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* Pílulas de estado: ícone/rótulo sempre junto da cor */
