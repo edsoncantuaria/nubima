@@ -1,107 +1,82 @@
-import { money, PLANS, type CaseSnapshot } from "../shared/core";
-import { LANGS, type Lang, type Translate } from "./i18n";
-import { BrandMark } from "./components";
+import { useState } from "react";
+import { money, PLANS } from "../shared/core";
+import type { AppConfig } from "./api";
+import { Logo } from "./Brand";
 import { LanguagePicker } from "./LanguagePicker";
-import { CoverSheet } from "./Cover";
+import { Proof } from "./Proof";
+import { Button, Chevron } from "./ui/Inputs";
+import { useI18n, type Key } from "./i18n";
 
-export function exampleSnapshot(t: Translate): CaseSnapshot {
-  return {
-    numero: "10023457320248260100",
-    numeroFormatado: "1002345-73.2024.8.26.0100",
-    tribunalAlias: "tjsp",
-    tribunalNome: "TJSP — Tribunal de Justiça de São Paulo",
-    classe: t("exampleClass"),
-    assuntos: [t("exampleSubject")],
-    orgaoJulgador: t("exampleCourt"),
-    dataAjuizamento: "2024-03-14T00:00:00.000Z",
-    grau: "G1",
-    formato: "Eletrônico",
-    sistema: "e-SAJ",
-    nivelSigilo: 0,
-    partes: [
-      { pole: "ATIVO", name: t("examplePartyA"), kind: "", lawyers: [] },
-      { pole: "PASSIVO", name: t("examplePartyB"), kind: "", lawyers: [] },
-    ],
-    movimentos: [
-      { code: 51, name: t("exampleMove1"), at: "2026-12-10T14:32:00.000Z", complements: [] },
-      { code: 11, name: t("exampleMove2"), at: "2026-11-28T09:05:00.000Z", complements: [] },
-      { code: 60, name: t("exampleMove3"), at: "2026-11-12T16:40:00.000Z", complements: [] },
-    ],
-  };
-}
+const FAQ: [Key, Key][] = [
+  ["landFaq1Q", "landFaq1A"], ["landFaq2Q", "landFaq2A"], ["landFaq3Q", "landFaq3A"], ["landFaq4Q", "landFaq4A"],
+];
+const LIMITS: [Key, Key][] = [
+  ["landLimit1Title", "landLimit1Text"], ["landLimit2Title", "landLimit2Text"], ["landLimit3Title", "landLimit3Text"],
+];
 
-export function Landing({ t, lang, locale, onLang, onStart, onEnter }: {
-  t: Translate; lang: Lang; locale: string;
-  onLang: (lang: Lang) => void; onStart: () => void; onEnter: () => void;
-}) {
+export function Landing({ onStart, onEnter }: { config: AppConfig; onStart: () => void; onEnter: () => void }) {
+  const { t, locale } = useI18n();
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   return (
     <div className="landing">
-      <header className="landing-top">
-        <span className="brand">
-          <BrandMark label="DZ" small />
-          <strong>Dozra</strong>
-        </span>
-        <div className="landing-top-actions">
-          <LanguagePicker label={t("language")} value={lang}
-            options={LANGS.map((l) => ({ value: l.id, code: l.id.toUpperCase(), name: l.label }))}
-            onChange={(v) => onLang(v as Lang)} />
-          <button type="button" className="btn btn-ghost-light" onClick={onEnter}>
-            {t("heroEnter")}
-          </button>
+      <a className="skip" href="#main">{t("skip")}</a>
+      <header className="land-head">
+        <Logo />
+        <div className="land-head-actions">
+          <LanguagePicker />
+          <Button variant="ghost" onClick={onEnter}>{t("landEnter")}</Button>
         </div>
       </header>
-
-      <main className="landing-main">
-        <section className="landing-intro">
-          <p className="landing-kicker">{t("tagline")}</p>
-          <h1>{t("heroTitle")}</h1>
-          <p className="landing-text">{t("heroText")}</p>
-          <button type="button" className="btn btn-primary btn-large" onClick={onStart}>
-            {t("heroCta")}
-          </button>
-          <h2 className="how-title">{t("howTitle")}</h2>
-          <ol className="how-list">
-            {([
-              ["how1Title", "how1Text"],
-              ["how2Title", "how2Text"],
-              ["how3Title", "how3Text"],
-            ] as const).map(([title, text], i) => (
-              <li key={title}>
-                <span className="how-number" aria-hidden="true">{i + 1}</span>
-                <div>
-                  <h3>{t(title)}</h3>
-                  <p>{t(text)}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+      <main id="main">
+        <section className="hero">
+          <div className="hero-copy">
+            <h1 className="serif hero-title">{t("landHeroTitle")}</h1>
+            <p className="hero-text">{t("landHeroText")}</p>
+            <Button variant="primary" onClick={onStart}>{t("landCta")}</Button>
+          </div>
+          <Proof />
         </section>
 
-        <section className="landing-cover" aria-label={t("exampleCover")}>
-          <p className="example-label">{t("exampleCover")}</p>
-          <CoverSheet snapshot={exampleSnapshot(t)} t={t} locale={locale} />
+        <section className="land-section" aria-labelledby="limits-title">
+          <h2 className="serif land-h2" id="limits-title">{t("landLimitsTitle")}</h2>
+          <dl className="limits">
+            {LIMITS.map(([k, v]) => (<div key={k}><dt>{t(k)}</dt><dd>{t(v)}</dd></div>))}
+          </dl>
+        </section>
+
+        <section className="land-section" aria-labelledby="plans-title">
+          <h2 className="serif land-h2" id="plans-title">{t("landPlansTitle")}</h2>
+          <table className="table plans-table">
+            <tbody>
+              {PLANS.map((p) => (
+                <tr key={p.id}>
+                  <th scope="row">{t(`plan.${p.id}` as Key)}</th>
+                  <td>{p.caseLimit > 0 ? t("planUpTo", { n: p.caseLimit }) : t("planUnlimited")}</td>
+                  <td className="mono">{p.priceCents === 0 ? t("planFree") : `${money(p.priceCents, locale)}${t("landPlanPerMonth")}`}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section className="land-section" aria-labelledby="faq-title">
+          <h2 className="serif land-h2" id="faq-title">{t("landFaqTitle")}</h2>
+          <div className="faq">
+            {FAQ.map(([q, a], i) => (
+              <div key={q} className="faq-item">
+                <h3>
+                  <button type="button" className="faq-q" aria-expanded={openFaq === i} aria-controls={`faq-${i}`}
+                    onClick={() => setOpenFaq(openFaq === i ? null : i)}>
+                    <span>{t(q)}</span><Chevron open={openFaq === i} />
+                  </button>
+                </h3>
+                <div id={`faq-${i}`} role="region" aria-label={t(q)} className="faq-a" hidden={openFaq !== i}><p>{t(a)}</p></div>
+              </div>
+            ))}
+          </div>
         </section>
       </main>
-
-      <section className="landing-plans">
-        <h2>{t("plansTitle")}</h2>
-        <div className="plan-strip">
-          {PLANS.filter((p) => p.id !== "free").map((plan) => (
-            <div key={plan.id} className="plan-strip-item">
-              <span className="plan-name">{t(`plan.${plan.id}` as "plan.essencial")}</span>
-              <span className="plan-price">
-                {money(plan.priceCents, locale)}<small>{t("perMonth")}</small>
-              </span>
-              <span className="plan-limit">
-                {plan.caseLimit === 0
-                  ? t("casesUnlimited")
-                  : t("casesIncluded", { n: plan.caseLimit })}
-              </span>
-            </div>
-          ))}
-        </div>
-        <p className="landing-footer">{t("footerNote")}</p>
-      </section>
+      <footer className="land-foot"><Logo /><p className="muted">{t("landFooter")}</p></footer>
     </div>
   );
 }

@@ -1,0 +1,9 @@
+@media print {
+  body { background: #fff; }
+  #root, .toasts, .popover { display: none !important; }
+  .overlay { position: static; background: none; display: block; padding: 0; animation: none; }
+  .sheet { width: auto; max-height: none; border: 0; animation: none; }
+  .sheet-head .tip-host, .sheet-foot { display: none; }
+  .sheet-body { overflow: visible; padding: 0; }
+  .table { font-size: 11px; }
+}

@@ -1,0 +1,52 @@
+.landing { min-height: 100vh; display: flex; flex-direction: column; }
+.land-head { display: flex; align-items: center; justify-content: space-between; padding: 16px clamp(16px, 4vw, 48px); border-bottom: 1px solid var(--line); background: var(--surface); }
+.land-head-actions { display: flex; align-items: center; gap: 8px; }
+.hero { display: grid; grid-template-columns: minmax(280px, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 48px); align-items: start; max-width: 1400px; width: 100%; margin: 0 auto; }
+.hero-copy { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; padding-top: 12px; }
+.hero-title { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.12; letter-spacing: -0.005em; }
+.hero-text { font-size: 16.5px; color: var(--ink-2); max-width: 46ch; }
+
+/* Prova interativa */
+.proof { background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--brass-line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 16px; min-height: 480px; }
+.proof-label { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+.proof-dot { width: 8px; height: 8px; background: var(--brass); }
+.proof-steps { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--line); }
+.proof-steps li { display: flex; align-items: center; gap: 4px; padding: 8px 0; font-size: 13px; color: var(--ink-2); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.proof-steps li.is-current { color: var(--ink); font-weight: 600; border-bottom-color: var(--brass); }
+.proof-steps li.is-past { color: var(--green); }
+.proof-body { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.proof-msg { display: flex; gap: 6px; align-items: center; font-size: 13.5px; color: var(--red); margin-top: 8px; }
+.proof-msg.is-ok { color: var(--green); }
+.proof-case { display: flex; flex-direction: column; gap: 14px; }
+.proof-cover { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: var(--surface-2); border-radius: var(--radius); }
+.proof-tracked { display: flex; gap: 6px; align-items: center; color: var(--green); font-weight: 500; animation: settle var(--t-mid) var(--ease) both; }
+.proof-alert, .proof-deadline { display: flex; gap: 10px; padding: 10px 12px; border-radius: var(--radius); border-left: 3px solid var(--amber); background: var(--amber-tint); animation: settle var(--t-mid) var(--ease) both; }
+.proof-alert > svg, .proof-deadline > svg { margin-top: 3px; flex: none; color: var(--amber); }
+.proof-deadline { background: var(--brass-tint); border-color: var(--brass); }
+.proof-deadline > svg { color: var(--brass-hover); }
+.proof-deadline.is-done { background: var(--green-tint); border-color: var(--green); }
+.proof-deadline.is-done > svg { color: var(--green); }
+.proof-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.land-section { max-width: 1400px; width: 100%; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 48px); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(200px, 4fr) minmax(0, 8fr); gap: clamp(16px, 4vw, 64px); }
+.land-h2 { font-size: 22px; line-height: 1.25; }
+.limits { display: flex; flex-direction: column; }
+.limits > div { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 220px 1fr; gap: 16px; }
+.limits > div:first-child { padding-top: 0; }
+.limits dt { font-weight: 600; }
+.limits dd { color: var(--ink-2); }
+.plans-table th, .plans-table td { padding: 12px 10px; }
+.faq { display: flex; flex-direction: column; }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item h3 { font: inherit; }
+.faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; background: none; border: 0; text-align: left; font-weight: 600; padding: 0; }
+.faq-a { padding: 0 0 14px; color: var(--ink-2); max-width: 64ch; animation: settle var(--t-mid) var(--ease) both; }
+.land-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 20px clamp(16px, 4vw, 48px); border-top: 1px solid var(--line); background: var(--surface); }
+
+@media (max-width: 959px) {
+  .hero, .land-section { grid-template-columns: minmax(0, 1fr); }
+  .limits > div { grid-template-columns: 1fr; gap: 4px; }
+  .proof { padding: 14px; min-height: 0; }
+  .proof-steps li { font-size: 11.5px; }
+  .proof-steps li svg { display: none; }
+}
