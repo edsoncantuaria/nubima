@@ -240,6 +240,20 @@ test("jornada completa do escritório: cliente, consulta, prazo, cobrança, expo
     await expect(page.locator(".case-item").first()).toContainText("Marina Duarte Exemplo");
   });
 
+  await test.step("idiomas por bandeira: EN e ES completos na tela interna", async () => {
+    await page.getByRole("button", { name: /^Idioma:/ }).click();
+    await page.getByRole("option", { name: "English (United States)" }).click();
+    await expect(page.getByRole("heading", { name: "Docket", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Look up case" })).toBeVisible();
+    await page.getByRole("button", { name: /^Language:/ }).click();
+    await page.getByRole("option", { name: "Español (España)" }).click();
+    await expect(page.getByRole("heading", { name: "Agenda", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Consultar proceso" })).toBeVisible();
+    await page.getByRole("button", { name: /^Idioma:/ }).click();
+    await page.getByRole("option", { name: "Português (Brasil)" }).click();
+    await expect(page.getByRole("heading", { name: "Pauta", exact: true })).toBeVisible();
+  });
+
   await test.step("isolamento: outra conta recebe 404", async () => {
     const other = await pwRequest.newContext({ baseURL });
     const reg = await other.post("/api/auth/register", { data: { name: "Outra Conta", email: "outra@nubima.example.com", password: "senha-forte-456" } });
